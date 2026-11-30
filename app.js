@@ -75,9 +75,9 @@
     },
     ablate: {
       key: '9B +10% ANCHOR',
-      val: 'PARALLEL <span class="num-accent">2/20 → 5/20</span> · STOP 3/3',
-      note: 'Base 与 SFT 行为叠影对照，量化工具并行与停机保留',
-      badge: 'SFT vs BASE',
+      val: 'AGENT <span class="num-accent">0/8 → 8/8</span> · LIVE 77.5%',
+      note: '40 题通用 Live 反超基线，空输出工具行为得到恢复',
+      badge: 'CONTROLLED ABLATION',
       orange: true,
     },
   };
@@ -385,7 +385,25 @@
     }
   }
 
-  // --- 5. PPTD Proof Multi-Group Tabs ---
+  // --- 5. Evidence Lab Controlled-Experiment Tabs ---
+  const evidenceTabs = [...document.querySelectorAll('[data-evidence-target]')];
+  const evidencePanels = [...document.querySelectorAll('[data-evidence-panel]')];
+  evidenceTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.evidenceTarget;
+      evidenceTabs.forEach((item) => {
+        item.setAttribute('aria-selected', item === tab ? 'true' : 'false');
+      });
+      evidencePanels.forEach((panel) => {
+        const active = panel.dataset.evidencePanel === target;
+        panel.hidden = !active;
+        panel.classList.remove('is-active');
+        if (active) requestAnimationFrame(() => panel.classList.add('is-active'));
+      });
+    });
+  });
+
+  // --- 6. PPTD Proof Multi-Group Tabs ---
   const proofTabs = [...document.querySelectorAll('[data-tab-group]')];
   proofTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -406,7 +424,7 @@
     });
   });
 
-  // --- 6. Click-to-Zoom Lightbox ---
+  // --- 7. Click-to-Zoom Lightbox ---
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');

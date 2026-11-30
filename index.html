@@ -23,6 +23,7 @@
       </button>
       <nav class="nav-links" id="site-nav" aria-label="主导航" data-nav>
         <a href="#thesis">方法论</a>
+        <a href="#evidence">实验证据</a>
         <a href="#cases">精选案例</a>
         <a href="#proof">PPTD 效果</a>
         <a href="#experience">经历与背景</a>
@@ -39,17 +40,17 @@
         <div class="hero-copy reveal is-visible">
           <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>4PARADIGM TECH LEAD · 3D &amp; VISUAL CODE POST-TRAINING</p>
           <h1 id="hero-title">从失败轨迹定义训练，<br><span class="hl">用执行结果验收。</span></h1>
-          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码方向 Agent 后训练全链路：个人贯通任务搜索、难度分层、数据清洗合成、确定性评测与多卡训练，当前正推进 27B 端 DeepSeek 蒸馏配方验证（目标挑战 Qwen-Max），过关后等比例扩至 120B+。另主导基于 PPTD 结构化表示的 AI PPT 系统——区别于多数只能「从零新建」的开源方案，完整支持扩页、缩页、换主题、脏稿重塑与元素级局部编辑。</p>
+          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码 Agent 后训练全链路。从高难任务与长程轨迹，到几何验收和全参训练；也主导 PPTD 结构化文档 Agent，让存量 PPT 的扩页、缩页、换主题与局部编辑真正可控。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#cases">看四个工程现场<span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="#evidence">看受控实验<span aria-hidden="true">↓</span></a>
             <a class="btn btn-secondary" href="#proof">PPTD 效果对比</a>
             <a class="btn btn-secondary" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
-          <ul class="hero-tags" aria-label="核心技术方向">
-            <li>3D / 视觉代码后训练</li>
-            <li>DeepSeek 轨迹蒸馏</li>
-            <li>几何与行为验收</li>
-            <li>PPTD 结构化文档 Agent</li>
+          <ul class="hero-tags" aria-label="当前进展与公开积累">
+            <li><strong>27B</strong><span>配方验证中</span></li>
+            <li><strong>256K</strong><span>9B 受控优选</span></li>
+            <li><strong>10%</strong><span>通用锚点</span></li>
+            <li><strong>191</strong><span>公开研究记录</span></li>
           </ul>
         </div>
 
@@ -94,7 +95,7 @@
           <p class="kicker">TRAINING THESIS</p>
           <h2 id="thesis-title">先定义什么叫做对，<br>再决定训练什么。</h2>
           <p class="story-lead">轨迹不是越长越好；按难度分层，才能看清模型在哪一步开始失手。用确定性验证筛出可靠轨迹，再用全参训练改变行为，最后回到执行现场检验增益。</p>
-          <a class="story-link" href="#cases">查看四个工程现场<span aria-hidden="true">↓</span></a>
+          <a class="story-link" href="#evidence">先看三组受控对照<span aria-hidden="true">↓</span></a>
         </div>
 
         <div class="pipeline-panel reveal" aria-label="从任务挖掘到规模扩容的五步闭环">
@@ -141,7 +142,102 @@
       </div>
     </section>
 
-    <!-- Band 3: Editorial Asymmetric 2x2 Poster Cases -->
+    <!-- Interactive controlled-experiment showroom -->
+    <section class="evidence-band" id="evidence" aria-labelledby="evidence-title">
+      <div class="evidence-watermark" aria-hidden="true">CONTROLLED / EVIDENCE</div>
+      <div class="shell evidence-shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">EVIDENCE LAB · 2026.11.29</p>
+            <h2 id="evidence-title">不是训练心得，<br>是受控对照。</h2>
+          </div>
+          <p class="section-desc">匹配监督 token、固定数据与真实沙盒，把「感觉更好」拆成吞吐、NLL、工具行为与停机四类可以复核的信号。</p>
+        </div>
+
+        <div class="evidence-console reveal">
+          <div class="evidence-sidebar">
+            <div class="evidence-choices" role="tablist" aria-label="受控实验选择">
+              <button type="button" class="evidence-choice" role="tab" aria-selected="true" aria-controls="evidence-context" data-evidence-target="context">
+                <span>01 / CONTEXT</span><strong>256K vs 384K</strong><small>同监督预算，比较训练效率</small>
+              </button>
+              <button type="button" class="evidence-choice" role="tab" aria-selected="false" aria-controls="evidence-full" data-evidence-target="full">
+                <span>02 / UPDATE</span><strong>全参 vs LoRA</strong><small>同 256K 数据，比较真实更新</small>
+              </button>
+              <button type="button" class="evidence-choice" role="tab" aria-selected="false" aria-controls="evidence-anchor" data-evidence-target="anchor">
+                <span>03 / RETENTION</span><strong>0% → 10%</strong><small>通用 NLL 之外，检查行为遗忘</small>
+              </button>
+            </div>
+            <div class="evidence-source">
+              <span><i aria-hidden="true"></i>4×H100 · PAIRED A/B</span>
+              <a href="https://github.com/ZhuojuLi/3d-animation-research-notes/blob/main/3d-animation-agent/reports/exp-24h-20261129/REPORT.md" target="_blank" rel="noopener">READ RAW REPORT ↗</a>
+            </div>
+          </div>
+
+          <div class="evidence-stage">
+            <div class="evidence-panel is-active" id="evidence-context" role="tabpanel" data-evidence-panel="context">
+              <div class="evidence-panel-head"><span>EXP 01 / MATCHED SUPERVISION</span><span>LOWER COST · SAME SIGNAL</span></div>
+              <div class="evidence-main-metric"><strong>+52.6%</strong><span>训练吞吐 · 256K + HCPF-Lite 对 384K LoRA</span></div>
+              <div class="evidence-bars" aria-label="384K 与 256K 训练吞吐对比">
+                <div class="evidence-bar">
+                  <div><span>384K DIRECT</span><strong>1,605.9 <small>tok/s/GPU</small></strong></div>
+                  <i><b style="--value:65.5%"></b></i>
+                </div>
+                <div class="evidence-bar is-accent">
+                  <div><span>256K + HCPF-LITE</span><strong>2,450.5 <small>tok/s/GPU</small></strong></div>
+                  <i><b style="--value:100%"></b></i>
+                </div>
+              </div>
+              <div class="evidence-kpis">
+                <div><strong>40.87M / 40.75M</strong><span>两臂监督 token</span></div>
+                <div><strong>−20.25 GiB</strong><span>峰值激活显存</span></div>
+                <div><strong>100%</strong><span>切分前后监督 token 守恒</span></div>
+              </div>
+            </div>
+
+            <div class="evidence-panel" id="evidence-full" role="tabpanel" data-evidence-panel="full" hidden>
+              <div class="evidence-panel-head"><span>EXP 02 / SAME 256K DATA</span><span>FULL-PARAMETER MATTERS</span></div>
+              <div class="evidence-main-metric"><strong>+40%</strong><span>验证集 NLL 降幅 · 全参对 LoRA</span></div>
+              <div class="evidence-bars" aria-label="LoRA 与全参训练的 NLL 降幅对比">
+                <div class="evidence-bar">
+                  <div><span>LORA 256K · ΔNLL</span><strong>0.1396</strong></div>
+                  <i><b style="--value:71.5%"></b></i>
+                </div>
+                <div class="evidence-bar is-accent">
+                  <div><span>FULL 256K · ΔNLL</span><strong>0.1953</strong></div>
+                  <i><b style="--value:100%"></b></i>
+                </div>
+              </div>
+              <div class="evidence-kpis">
+                <div><strong>1.2882 → 1.2325</strong><span>LoRA → 全参验证 NLL</span></div>
+                <div><strong>+7.8%</strong><span>全参仅增加的训练时间</span></div>
+                <div><strong>121.2 / 216.8</strong><span>全参 / LoRA 平均轮数</span></div>
+              </div>
+            </div>
+
+            <div class="evidence-panel" id="evidence-anchor" role="tabpanel" data-evidence-panel="anchor" hidden>
+              <div class="evidence-panel-head"><span>EXP 03 / BEHAVIOR RETENTION</span><span>40 GENERAL LIVE TASKS</span></div>
+              <div class="evidence-main-metric"><strong>0/8 → 8/8</strong><span>agent_swe_tool · 0% → 10% 通用锚点</span></div>
+              <div class="retention-compare" aria-label="零锚点与百分之十锚点的八题工具调用结果">
+                <div><span>0% ANCHOR</span><div class="retention-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>全部空输出 EOS</strong></div>
+                <div class="is-accent"><span>10% ANCHOR</span><div class="retention-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>8 题全部通过</strong></div>
+              </div>
+              <div class="evidence-kpis">
+                <div><strong>67.5% → 77.5%</strong><span>通用 Live · 基线 → 10% 锚点</span></div>
+                <div><strong>0</strong><span>额外 pack / 增量步数</span></div>
+                <div><strong>99.6%</strong><span>保留 3D NLL 收益</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="evidence-boundary reveal">
+          <strong>BOUNDARY / 结论边界</strong>
+          <p>单种子 9B、20–25 步受控筛选，用于决定 27B 复核路线，不外推为 27B 端到端视觉交付胜率。10% 锚点同时暴露 coding / JSON 长思考截断，下一轮必须带数据门禁。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Asymmetric 2x2 Poster Cases -->
     <section class="section section-cases" id="cases" aria-labelledby="cases-title">
       <div class="shell">
         <div class="section-head reveal">
@@ -164,7 +260,7 @@
               <p class="poster-summary">正推进 27B 端 DeepSeek 轨迹蒸馏配方以挑战 Qwen-Max：用几何与执行结果验收长程代码，配方过关后等比例扩至 120B+。</p>
               <ul class="poster-highlights" aria-label="核心进展">
                 <li>27B → 120B+（推进中）</li>
-                <li>256K / 384K 全参消融</li>
+                <li>256K Native + HCPF-Lite</li>
                 <li>191 份公开研究笔记</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
@@ -176,16 +272,19 @@
               </div>
               <div class="detail-row">
                 <span class="detail-label">当前进展与架构</span>
-                <p>个人全链路搭建 3D 领域造数管线（任务搜索挖掘、难度梯度划分、清洗合成、DeepSeek 高难长程轨迹蒸馏）、确定性评测与 256K / 384K 多卡全参训练。前期 9B 消融加入 10% 通用锚点后，并行工具调用由 2/20 升至 5/20，空队列干净停机由 0/3 升至 3/3；当前正推进 27B 配方与效果验证，达标后等比例放大参与 120B+ 大模型后训练。</p>
+                <p>个人全链路搭建 3D 领域造数管线、确定性评测与多卡训练。9B 受控实验中，256K Native + HCPF-Lite 在匹配监督 token 下吞吐提升 52.6%；10% 通用锚点以 0 增量 pack 将 agent_swe_tool 从 0/8 恢复至 8/8。上述结果用于筛选 27B 路线，不外推为端到端视觉胜率；当前正推进 27B 配方验证，达标后再放大参与 120B+ 后训练。</p>
               </div>
               <ul class="tech-chips">
                 <li>DeepSeek 轨迹蒸馏</li>
-                <li>256K / 384K 全参 SFT</li>
-                <li>通用锚点消融</li>
-                <li>BenchCAD 2.1</li>
-                <li>256K 四方盲测</li>
+                <li>256K Native + HCPF-Lite</li>
+                <li>Full-Parameter SFT</li>
+                <li>10% General Anchors</li>
+                <li>OCCT + WebGL Eval</li>
               </ul>
-              <a class="poster-link" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">阅读训练与消融笔记 ↗</a>
+              <div class="poster-actions">
+                <a class="poster-link" href="#evidence">查看受控对照 ↑</a>
+                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">训练与消融笔记 ↗</a>
+              </div>
             </div>
           </details>
 
@@ -303,7 +402,7 @@
       </div>
     </section>
 
-    <!-- Band 4: High-Aesthetic PPTD Visual Proof -->
+    <!-- High-Aesthetic PPTD Visual Proof -->
     <section class="section section-alt" id="proof" aria-labelledby="proof-title">
       <div class="shell">
         <div class="section-head reveal">
@@ -441,7 +540,7 @@
       </div>
     </section>
 
-    <!-- Band 5: Experience & Education -->
+    <!-- Experience & Education -->
     <section class="section section-experience" id="experience" aria-labelledby="experience-title">
       <div class="shell">
         <div class="section-head reveal">
@@ -498,7 +597,7 @@
       </div>
     </section>
 
-    <!-- Band 6: Problem-Oriented Capabilities -->
+    <!-- Problem-Oriented Capabilities -->
     <section class="section section-alt" id="capabilities" aria-labelledby="capabilities-title">
       <div class="shell">
         <div class="section-head reveal">
@@ -516,7 +615,7 @@
             <p>从任务难度而非样本数量出发，决定蒸馏什么、保留什么、如何等比例放大。</p>
             <ul>
               <li>高难长程轨迹挖掘、分层与合成</li>
-              <li>256K / 384K 多卡全参 SFT</li>
+              <li>256K Native 全参 SFT · 384K YaRN 推理</li>
               <li>通用锚点与行为防遗忘消融</li>
             </ul>
           </article>
@@ -557,7 +656,7 @@
       </div>
     </section>
 
-    <!-- Band 7: Full-Bleed Dark Steel Closing -->
+    <!-- Full-Bleed Dark Steel Closing -->
     <section class="closing-band" id="explore" aria-labelledby="closing-title">
       <div class="shell closing-grid">
         <div class="reveal">
