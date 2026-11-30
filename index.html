@@ -24,7 +24,7 @@
       <nav class="nav-links" id="site-nav" aria-label="主导航" data-nav>
         <a href="#thesis">方法论</a>
         <a href="#cases">精选案例</a>
-        <a href="#proof">PPTD 对比</a>
+        <a href="#proof">PPTD 效果</a>
         <a href="#experience">经历与背景</a>
         <a href="#capabilities">核心能力</a>
         <a class="nav-cta" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
@@ -39,10 +39,10 @@
         <div class="hero-copy reveal is-visible">
           <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>4PARADIGM TECH LEAD · 3D &amp; VISUAL CODE POST-TRAINING</p>
           <h1 id="hero-title">从失败轨迹定义训练，<br><span class="hl">用执行结果验收。</span></h1>
-          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码方向 Agent 后训练全链路：个人贯通任务搜索、难度分层、数据清洗合成、确定性评测与多卡训练，先在 27B 验收 DeepSeek 蒸馏配方以挑战 Qwen-Max，过关后等比例扩至 120B+。主导的文档 Agent 引入 PPTD 元素级中间表示与渲染越界门禁，实现零静默改写的受控编辑与高质量整稿交付。</p>
+          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码方向 Agent 后训练全链路：个人贯通任务搜索、难度分层、数据清洗合成、确定性评测与多卡训练，当前正推进 27B 端 DeepSeek 蒸馏配方验证（目标挑战 Qwen-Max），过关后等比例扩至 120B+。另主导基于 PPTD 结构化表示的 AI PPT 系统——区别于多数只能「从零新建」的开源方案，完整支持扩页、缩页、换主题、脏稿重塑与元素级局部编辑。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#cases">看四个工程现场<span aria-hidden="true">↓</span></a>
-            <a class="btn btn-secondary" href="#proof">PPTD 实测对比</a>
+            <a class="btn btn-secondary" href="#proof">PPTD 效果对比</a>
             <a class="btn btn-secondary" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
           <ul class="hero-tags" aria-label="核心技术方向">
@@ -149,7 +149,7 @@
             <p class="kicker">SELECTED CASES</p>
             <h2 id="cases-title">从模型权重到受控交付，<br>四个现场。</h2>
           </div>
-          <p class="section-desc">先看 3D 视觉代码后训练与 PPTD 文档 Agent 两项主线，再看支撑训练决策的确定性验证体系，以及显存受限时的量化部署取舍。</p>
+          <p class="section-desc">先看 3D 视觉代码后训练与 PPTD 文档 Agent 两项主线，再看支撑训练决策的确定性验证体系，以及单卡显存受限下的工程落地。</p>
         </div>
 
         <div class="editorial-cases">
@@ -196,32 +196,32 @@
                 <span class="poster-num">02</span>
                 <span class="poster-domain">STRUCTURED AGENT · PPTD IR</span>
               </div>
-              <h3>移动一段文字，<br>不必重写整页</h3>
-              <p class="poster-summary">跳过纯提示词与脆弱的 SVG 路线，引入 PPTD 元素级中间表示：模型决定改哪个元素，渲染门禁检查改完有没有越界。</p>
-              <ul class="poster-highlights" aria-label="核心数据">
-                <li class="is-accent">PPTD 元素级中间表示</li>
-                <li class="is-accent">658 项离线单测全绿</li>
-                <li>双层 Harness + 渲染门禁</li>
+              <h3>不止从零新建，<br>还能扩页、缩页与换主题</h3>
+              <p class="poster-summary">多数开源 PPT 项目只能从零生成新稿；引入 PPTD 元素级中间表示后，系统原生支持存量文稿的扩页、缩页、换主题、跨页搬运与定点修改，改局部不必重写整页。</p>
+              <ul class="poster-highlights" aria-label="核心特点">
+                <li class="is-accent">新建 + 扩页 / 缩页 / 换主题</li>
+                <li class="is-accent">PPTD 元素级精准编辑</li>
+                <li>渲染越界门禁 + 自动化回放</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
             </summary>
             <div class="poster-detail">
               <div class="detail-row">
                 <span class="detail-label">问题判断</span>
-                <p>把一段话移到另一页或做局部改写，本质是操作可寻址元素，而不是让模型重读并复写整页正文——复写既低效，又有概率引发内容静默篡改与版式偏移。系统调研多条技术路线后，核心选型落在可寻址的中间表示上，而非堆叠提示词。</p>
+                <p>市面上多数开源 AI PPT 方案只做一次性「新建」，碰到已有文稿的扩页、缩页、整套换主题或跨页移动段落就会失控——把整页正文重新喂回模型复写，不仅效率低，还有概率静默篡改原数据与打乱版式。系统调研多条路线后，核心选型落在可寻址的中间表示上，而非堆叠提示词。</p>
               </div>
               <div class="detail-row">
                 <span class="detail-label">架构与产出</span>
-                <p>引入 PPTD 结构化中间表示，将局部编辑精确约束为元素级操作并登记授权改写；搭建双层 Agent Harness，以固定题集并发 A/B 回放定位决策偏差，在渲染端硬拦截文字越界；用 500 + 158 项离线单测守住操作语义，并以三组件 PPT-RSI 基线量化迭代收益。</p>
+                <p>引入 PPTD 结构化中间表示，将「从零生成」与「扩页、缩页、换主题、脏稿重塑、元素级局部修改」统一到同一套可寻址操作集上；搭建自动化评测回放框架，结合轨迹归因与渲染端视觉越界拦截，覆盖文化策展、暗黑发布会、技术评审与量化咨询等多套差异化风格包，并配套 650+ 项离线单测守护核心语义。</p>
               </div>
               <ul class="tech-chips">
                 <li>PPTD IR</li>
-                <li>Dual-Layer Harness</li>
-                <li>Visual Gate</li>
-                <li>PPT-RSI</li>
+                <li>扩页 / 缩页 / 换主题</li>
+                <li>元素级局部编辑</li>
+                <li>视觉越界门禁</li>
               </ul>
               <div class="poster-actions">
-                <a class="poster-link" href="#proof">查看实测对比图 ↓</a>
+                <a class="poster-link" href="#proof">看实测对比图 ↓</a>
                 <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">开源仓库 ↗</a>
               </div>
             </div>
@@ -236,10 +236,10 @@
               </div>
               <h3>让几何约束<br>参与模型验收</h3>
               <p class="poster-summary">看起来像，不等于装得上、动得对。用 OCCT 几何内核验算、无头渲染审计与隔离盲测，为训练与选型提供硬信号。</p>
-              <ul class="poster-highlights" aria-label="核心数据">
-                <li>BenchCAD 2.1 · OCCT</li>
-                <li>256K 四方盲测</li>
-                <li>vop220 端侧检测基准</li>
+              <ul class="poster-highlights" aria-label="核心能力">
+                <li>OCCT 几何与运动学验算</li>
+                <li>256K 长上下文盲测</li>
+                <li>端侧开放词表检测评测</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
             </summary>
@@ -250,92 +250,123 @@
               </div>
               <div class="detail-row">
                 <span class="detail-label">架构与产出</span>
-                <p>以 OCCT 核验 3D 几何干涉与运动学，以无头浏览器零报错审计可见产物；在 realhard6、hell6 与 Frontier v3.0 上组织隔离的四方盲测，并将评测脚本与消融复盘归档公开。另以 vop220 固定端侧开放词表检测的复现基准。</p>
+                <p>以 OCCT 核验 3D 几何干涉与运动学，以无头浏览器零报错审计可见产物；在高难 CAD 与长程视觉代码题集上组织隔离盲测，并将评测脚本与消融复盘归档公开。另在具身智能方向沉淀端侧开放词表目标检测复现评测。</p>
               </div>
               <ul class="tech-chips">
                 <li>OCCT</li>
                 <li>Headless Rendering</li>
                 <li>Blind Eval</li>
-                <li>vop220</li>
+                <li>Open-Vocab Detection</li>
               </ul>
               <div class="poster-actions">
                 <a class="poster-link" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">评测与复盘仓库 ↗</a>
-                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">vop220 基准 ↗</a>
+                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">端侧检测分支 ↗</a>
               </div>
             </div>
           </details>
 
-          <!-- Case 04: Concise Supporting Case — Serving & Quantization -->
+          <!-- Case 04: Concise Plain-Language Serving Case -->
           <details class="poster-card reveal" id="case-04">
             <summary>
               <div class="poster-meta">
                 <span class="poster-num">04</span>
-                <span class="poster-domain">LLM SERVING &amp; QUANTIZATION</span>
+                <span class="poster-domain">MULTIMODAL SERVING &amp; QUANTIZATION</span>
               </div>
-              <h3>同一份权重，<br>两种推理成本</h3>
-              <p class="poster-summary">同一份 AWQ 权重，换内核可差 9.3×。先隔离算子内核与前缀缓存污染，再评估量化与显存预算的真实收益。</p>
-              <ul class="poster-highlights" aria-label="核心数据">
-                <li>AWQ 内核差 9.3×</li>
-                <li>Prefix Cache 11×</li>
-                <li>20G 极限 OOM 90/90</li>
+              <h3>20G 显存下的<br>多语种菜单翻译服务</h3>
+              <p class="poster-summary">单卡 20G 显存即可运行的菜单拍照识别、多语种翻译与原图排版回填服务，附带不同量化推理方案的实际部署开销对比。</p>
+              <ul class="poster-highlights" aria-label="核心功能">
+                <li>OCR + 翻译 + 原图回填</li>
+                <li>显存 OOM 自动降级恢复</li>
+                <li>vLLM 量化方案对比</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
             </summary>
             <div class="poster-detail">
               <div class="detail-row">
-                <span class="detail-label">问题判断</span>
-                <p>位宽不能单独预测线上成本。若不控制算子内核和前缀缓存状态，基准测出的可能是执行路径差异，而非量化算法本身的部署收益。</p>
+                <span class="detail-label">工程背景</span>
+                <p>实拍菜单文字密集、排版复杂，把 OCR、翻译大模型与原图文字回填塞进单卡 20G 显存时，极易因输入大图和显存碎片导致服务崩溃；同时选型量化方案时，算子内核与缓存机制会大幅影响真实吞吐。</p>
               </div>
               <div class="detail-row">
-                <span class="detail-label">架构与产出</span>
-                <p>为 Qwen2.5-7B 建立 5×9 量化成本矩阵，拆出同权重 marlin vs naive 9.3× 吞吐差异与固定 seed 导致的 11× 前缀缓存污染效应。在 20G 多语种菜单翻译服务中单变量拆分工程与模型收益，90 次极限 OOM 压测全部自愈恢复。</p>
+                <span class="detail-label">实现内容</span>
+                <p>将整条菜单拍照翻译链路收敛到单进程自愈架构，遇到显存极限自动降级恢复以保证服务不断；并基于 vLLM 系统对比了 AWQ、AutoRound、Marlin 内核与前缀缓存对实际延迟和吞吐的影响，完整开源了服务代码与压测脚本。</p>
               </div>
               <ul class="tech-chips">
+                <li>PP-OCR</li>
+                <li>vLLM</li>
                 <li>AWQ / AutoRound</li>
-                <li>Marlin Kernel</li>
-                <li>Prefix Cache</li>
-                <li>OOM Recovery</li>
+                <li>OOM 自愈降级</li>
               </ul>
-              <a class="poster-link" href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">查看基准与源码 ↗</a>
+              <a class="poster-link" href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">查看开源代码 ↗</a>
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Band 4: Real PPTD Visual Proof (Replacing weak exhibits) -->
+    <!-- Band 4: High-Aesthetic PPTD Visual Proof -->
     <section class="section section-alt" id="proof" aria-labelledby="proof-title">
       <div class="shell">
         <div class="section-head reveal">
           <div>
             <p class="kicker">VISUAL PROOF · PPTD AGENT</p>
-            <h2 id="proof-title">不靠小样本胜率背书，<br>直接看实测对比图。</h2>
+            <h2 id="proof-title">不靠小样本胜率背书，<br>直接看成稿与重塑对照。</h2>
           </div>
-          <p class="section-desc">以下均为项目实跑渲染产物，涵盖「同题 10 页整稿横向对照」与「PPTD 元素级局部编辑前/后保真验证」。点击任意图可放大检视细节。</p>
+          <p class="section-desc">精选项目真实渲染成稿：先看存量脏稿的换主题整稿重塑与同题暗黑 Keynote 对比，再看 3 套风格迥异的高颜值场景成稿。点击任意图片可全屏放大检视。</p>
         </div>
 
-        <!-- Proof 1: Full-Deck Side-by-Side Comparison -->
+        <!-- Stage 1: Before/After Redesign & Head-to-Head Dark Keynote -->
         <article class="proof-stage reveal">
           <div class="proof-stage-bar">
             <div class="proof-stage-meta">
-              <span class="proof-num">PROOF 01</span>
-              <h3>同题整稿对比：10 页区域经营汇报（相同输入与页数约束）</h3>
+              <span class="proof-num">PROOF 01 · 效果对照</span>
+              <h3 id="proof-compare-heading">破损原稿 → PPTD 整稿重塑（10 页数字化转型汇报）</h3>
             </div>
-            <div class="proof-tabs" role="tablist" aria-label="整稿对比视图切换">
-              <button type="button" class="proof-tab" role="tab" aria-selected="true" data-proof-view="compare">10 页并排对照</button>
-              <button type="button" class="proof-tab" role="tab" aria-selected="false" data-proof-view="closeup">PPTD 4 页高清细节</button>
+            <div class="proof-tabs" role="tablist" aria-label="对比场景切换">
+              <button type="button" class="proof-tab" role="tab" aria-selected="true" data-tab-group="compare" data-tab-target="redesign" data-heading="破损原稿 → PPTD 整稿重塑（10 页数字化转型汇报）">脏稿整页重塑</button>
+              <button type="button" class="proof-tab" role="tab" aria-selected="false" data-tab-group="compare" data-tab-target="keynote" data-heading="同题横向对照：DJI Power 1000（12 页硬件发布会）">同题暗黑 Keynote</button>
             </div>
           </div>
 
-          <div class="proof-panel is-active" data-proof-panel="compare">
+          <!-- Compare Panel A: Messy Broken Deck -> Executive Redesign -->
+          <div class="proof-panel is-active" data-panel-group="compare" data-panel-id="redesign">
+            <div class="compare-grid">
+              <figure class="compare-pane">
+                <div class="compare-head">
+                  <span class="compare-tag">BEFORE · 原始输入稿</span>
+                  <span class="compare-sub">图形重叠 · 蓝底撞色 · 第 8 页歪斜表格</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/e12-before-10p.jpg" data-zoom-caption="整稿重塑（改前原稿）：存在第 4 页图形重叠、第 5 页文字辨识度低、第 8 页歪斜表格等问题">
+                  <img src="./assets/pptd/e12-before-10p.jpg" alt="整稿重塑前的 10 页原始脏稿总览" loading="lazy">
+                  <span class="zoom-hint">点击放大 ↗</span>
+                </button>
+              </figure>
+
+              <figure class="compare-pane is-ours">
+                <div class="compare-head">
+                  <span class="compare-tag is-accent">AFTER · PPTD 重塑交付</span>
+                  <span class="compare-sub">保留全部原业务数据 · 全页重构对齐</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/e12-after-10p.jpg" data-zoom-caption="整稿重塑（PPTD 交付）：统一深海蓝与琥珀橙体系，保留全部原业务数字，第 4 页与第 8 页彻底规整">
+                  <img src="./assets/pptd/e12-after-10p.jpg" alt="经 PPTD 重塑交付后的 10 页数字化转型汇报总览" loading="lazy">
+                  <span class="zoom-hint">点击放大 ↗</span>
+                </button>
+              </figure>
+            </div>
+            <p class="proof-caption">
+              <strong>对比看点：</strong>原稿存在第 4 页多边形重叠溢框、第 5 页深蓝撞色难读、第 8 页歪斜红表与第 10 页散乱艺术字；经 PPTD 提取内容原子并重塑版式后，所有原始业务指标完整保留，整套 10 页统一为深海蓝×琥珀橙咨询级视觉秩序。
+            </p>
+          </div>
+
+          <!-- Compare Panel B: Head-to-Head Dark Keynote (DJI Power 1000) -->
+          <div class="proof-panel" data-panel-group="compare" data-panel-id="keynote" hidden>
             <div class="compare-grid">
               <figure class="compare-pane">
                 <div class="compare-head">
                   <span class="compare-tag">BASELINE · 同题对照组</span>
-                  <span class="compare-sub">Kimi 同题产物（10 页）</span>
+                  <span class="compare-sub">Kimi 同题产物（12 页）</span>
                 </div>
-                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/kimi-k04-10p.jpg" data-zoom-caption="同题对照（左）：Kimi 10 页经营汇报原件">
-                  <img src="./assets/pptd/kimi-k04-10p.jpg" alt="Kimi 同题生成的 10 页区域经营汇报总览" loading="lazy">
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/b01-kimi-12p.jpg" data-zoom-caption="同题对照（左）：Kimi 生成的 DJI Power 1000 12 页产品介绍">
+                  <img src="./assets/pptd/b01-kimi-12p.jpg" alt="Kimi 同题生成的 12 页产品发布会 PPT 总览" loading="lazy">
                   <span class="zoom-hint">点击放大 ↗</span>
                 </button>
               </figure>
@@ -343,84 +374,70 @@
               <figure class="compare-pane is-ours">
                 <div class="compare-head">
                   <span class="compare-tag is-accent">OURS · PPTD AGENT</span>
-                  <span class="compare-sub">PPTD 整稿交付（10 页 · 渲染门禁通过）</span>
+                  <span class="compare-sub">通篇暗黑 Keynote 舞台风（12 页）</span>
                 </div>
-                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/pptd-k04-10p.jpg" data-zoom-caption="同题对照（右）：PPTD Agent 10 页整稿交付">
-                  <img src="./assets/pptd/pptd-k04-10p.jpg" alt="PPTD Agent 同题生成的 10 页区域经营汇报总览" loading="lazy">
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/b01-pptd-12p.jpg" data-zoom-caption="同题对照（右）：PPTD Agent 生成的 12 页通篇暗黑 Keynote 硬件发布会">
+                  <img src="./assets/pptd/b01-pptd-12p.jpg" alt="PPTD Agent 同题生成的 12 页暗黑硬件发布会 PPT 总览" loading="lazy">
                   <span class="zoom-hint">点击放大 ↗</span>
                 </button>
               </figure>
             </div>
+            <p class="proof-caption">
+              <strong>对比看点：</strong>针对硬件产品发布场景，PPTD 整套保持通篇哑光暗黑舞台基调与高对比大字指标（<code>1024Wh</code> / <code>2200W</code> / <code>9 个接口</code>），参数表、接口图解与场景页视觉风格高度一致。
+            </p>
           </div>
-
-          <div class="proof-panel" data-proof-panel="closeup" hidden>
-            <figure class="compare-pane is-ours">
-              <div class="compare-head">
-                <span class="compare-tag is-accent">OURS · 4-SLIDE CLOSEUP</span>
-                <span class="compare-sub">P1 深色封面 · P2 目录骨架 · P4 图表+表格 · P10 收尾页</span>
-              </div>
-              <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/pptd-k04-closeup.jpg" data-zoom-caption="PPTD Agent 4 页高清放大：P1 封面 / P2 目录 / P4 图表 / P10 收尾">
-                <img src="./assets/pptd/pptd-k04-closeup.jpg" alt="PPTD Agent 生成的 4 页高清细节展示" loading="lazy">
-                <span class="zoom-hint">点击放大 ↗</span>
-              </button>
-            </figure>
-          </div>
-
-          <p class="proof-caption">
-            <strong>对比看点：</strong>在相同原始材料与 10 页上限下，PPTD 方案通过显式版式约束与渲染端越界门禁，保持首尾深色压场、正文浅底高对比、图表与数据卡清晰分区，且避免整页文字堆砌或溢框。
-          </p>
         </article>
 
-        <!-- Proof 2 & 3: Element-Level Local Editing Before / After -->
-        <div class="local-edit-grid">
-          <article class="proof-card reveal">
-            <div class="proof-card-head">
-              <span class="proof-num">PROOF 02 · 定点修改</span>
-              <h3>局部改标题：其余 11 页与同页元素零改动</h3>
+        <!-- Stage 2: Multi-Scenario Style Pack Gallery -->
+        <article class="proof-stage proof-stage-last reveal">
+          <div class="proof-stage-bar">
+            <div class="proof-stage-meta">
+              <span class="proof-num">PROOF 02 · 多场景风格差异化</span>
+              <h3 id="proof-style-heading">文化艺术策展：《拾色敦煌》校园色彩体验展（11 页）</h3>
             </div>
-            <div class="ba-pair">
-              <figure class="ba-item">
-                <figcaption>BEFORE · 原稿第 3 页</figcaption>
-                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-title-before.jpg" data-zoom-caption="局部改标题（修改前）：原稿第 3 页">
-                  <img src="./assets/pptd/edit-title-before.jpg" alt="PPTD 局部改标题前的原稿第 3 页" loading="lazy">
-                  <span class="zoom-hint">放大</span>
-                </button>
-              </figure>
-              <figure class="ba-item is-after">
-                <figcaption>AFTER · PPTD 定点修改后</figcaption>
-                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-title-after.jpg" data-zoom-caption="局部改标题（修改后）：仅标题节点更新，同页其余元素与另 11 页零改动">
-                  <img src="./assets/pptd/edit-title-after.jpg" alt="PPTD 局部改标题后的第 3 页交付效果" loading="lazy">
-                  <span class="zoom-hint">放大</span>
-                </button>
-              </figure>
+            <div class="proof-tabs" role="tablist" aria-label="风格包整稿切换">
+              <button type="button" class="proof-tab" role="tab" aria-selected="true" data-tab-group="style" data-tab-target="dunhuang" data-heading="文化艺术策展：《拾色敦煌》校园色彩体验展（11 页）">文化策展 · 敦煌</button>
+              <button type="button" class="proof-tab" role="tab" aria-selected="false" data-tab-group="style" data-tab-target="motus" data-heading="科技发布会舞台：PhanthyMotus 具身大脑底座（12 页）">暗黑舞台 · 发布会</button>
+              <button type="button" class="proof-tab" role="tab" aria-selected="false" data-tab-group="style" data-tab-target="consulting" data-heading="咨询量化决策：客服知识库 AI 方案比选（10 页）">量化决策 · 咨询图表</button>
             </div>
-            <p class="proof-caption">只寻址改写单个标题节点（<code>110 单目标由四个时段共同承担</code> → <code>社区客群与选址逻辑</code>），其余正文、时间轴、页脚与另 11 页保持 100% 像素级保真，避免将整页回喂模型导致静默篡改。</p>
-          </article>
+          </div>
 
-          <article class="proof-card reveal">
-            <div class="proof-card-head">
-              <span class="proof-num">PROOF 03 · 保真压缩</span>
-              <h3>长句定向改短：沿用原版式与全部结构</h3>
-            </div>
-            <div class="ba-pair">
-              <figure class="ba-item">
-                <figcaption>BEFORE · 原稿长段正文</figcaption>
-                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-shorten-before.jpg" data-zoom-caption="长句定向压缩（修改前）：原稿长段正文">
-                  <img src="./assets/pptd/edit-shorten-before.jpg" alt="PPTD 长句压缩前的原稿第 3 页" loading="lazy">
-                  <span class="zoom-hint">放大</span>
-                </button>
-              </figure>
-              <figure class="ba-item is-after">
-                <figcaption>AFTER · PPTD 元素级改短</figcaption>
-                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-shorten-after.jpg" data-zoom-caption="长句定向压缩（修改后）：仅压缩目标正文原子，卡片骨架与底栏零偏移">
-                  <img src="./assets/pptd/edit-shorten-after.jpg" alt="PPTD 长句压缩后的第 3 页交付效果" loading="lazy">
-                  <span class="zoom-hint">放大</span>
-                </button>
-              </figure>
-            </div>
-            <p class="proof-caption">仅对目标卡片内的正文原子执行要点化压缩并登记授权改写；大标题、双栏卡片边框、图标与底部引言栏完全沿用原稿几何位置，无需整页重绘。</p>
-          </article>
-        </div>
+          <div class="proof-panel is-active" data-panel-group="style" data-panel-id="dunhuang">
+            <figure class="compare-pane is-ours">
+              <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/style-dunhuang-11p.jpg" data-zoom-caption="文化艺术策展风格包：《拾色敦煌》11 页整稿（壁画实图、矿物色卡、200㎡ 动线平面图）">
+                <img src="./assets/pptd/style-dunhuang-11p.jpg" alt="PPTD 生成的《拾色敦煌》11 页文化策展风格整稿总览" loading="lazy">
+                <span class="zoom-hint">点击放大查看 11 页细节 ↗</span>
+              </button>
+            </figure>
+            <p class="proof-caption">
+              <strong>风格特征：</strong>宣纸暖底搭配敦煌矿物四色（石绿、朱砂、赭石、泥金），自动编排壁画摄影、色标条、<code>200 m²</code> 展厅空间分区图与观众游览动线，摆脱千篇一律的商务模板感。
+            </p>
+          </div>
+
+          <div class="proof-panel" data-panel-group="style" data-panel-id="motus" hidden>
+            <figure class="compare-pane is-ours">
+              <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/style-motus-12p.jpg" data-zoom-caption="科技暗黑发布会风格包：PhanthyMotus 通用具身大脑底座 12 页整稿">
+                <img src="./assets/pptd/style-motus-12p.jpg" alt="PPTD 生成的 PhanthyMotus 12 页暗黑发布会风格整稿总览" loading="lazy">
+                <span class="zoom-hint">点击放大查看 12 页细节 ↗</span>
+              </button>
+            </figure>
+            <p class="proof-caption">
+              <strong>风格特征：</strong>面向大屏演讲的曜石黑舞台视觉，以高饱和琥珀橙锚定核心数字（<code>15+</code> / <code>200+</code> / <code>60 万+</code>）与跨本体系统架构连线，兼顾技术深度与舞台表现力。
+            </p>
+          </div>
+
+          <div class="proof-panel" data-panel-group="style" data-panel-id="consulting" hidden>
+            <figure class="compare-pane is-ours">
+              <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/style-consulting-10p.jpg" data-zoom-caption="咨询量化决策风格包：客服知识库 AI 方案比选 10 页整稿（含瀑布图、分组柱图与盈亏平衡交点曲线）">
+                <img src="./assets/pptd/style-consulting-10p.jpg" alt="PPTD 生成的客服知识库 AI 方案比选 10 页量化咨询整稿总览" loading="lazy">
+                <span class="zoom-hint">点击放大查看 10 页细节 ↗</span>
+              </button>
+            </figure>
+            <p class="proof-caption">
+              <strong>风格特征：</strong>面向管理层拍板的咨询汇报范式，完整生成财务拆解瀑布图、高中低三档收益对比柱图、日咨询量盈亏平衡交点曲线与结构化评分矩阵。
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -432,7 +449,7 @@
             <p class="kicker">EXPERIENCE &amp; BACKGROUND</p>
             <h2 id="experience-title">工作经历与教育背景</h2>
           </div>
-          <p class="section-desc">从量化推理与评测基准，到负责 3D / 视觉代码方向 Agent 后训练，始终用可复现的执行结果决定下一步算力投入。</p>
+          <p class="section-desc">从多模态应用与评测体系，到负责 3D / 视觉代码方向 Agent 后训练，始终用可复现的执行结果决定下一步算力投入。</p>
         </div>
 
         <article class="timeline-card reveal">
@@ -449,7 +466,7 @@
               </div>
               <span class="current-badge">CURRENT</span>
             </div>
-            <p class="timeline-summary">负责 3D / 视觉代码方向 Agent 后训练全链路：个人独立完成任务搜索、难度分层、数据清洗与轨迹蒸馏、确定性评测搭建以及多卡训练消融。职责不仅是交付权重，更是在向 120B+ 扩大算力投入前，用 27B 与小规模对照证明哪套数据配方值得放大。</p>
+            <p class="timeline-summary">负责 3D / 视觉代码方向 Agent 后训练全链路：个人独立完成任务搜索、难度分层、数据清洗与轨迹蒸馏、确定性评测搭建以及多卡训练消融。职责不仅是交付权重，更是在向 120B+ 扩大算力投入前，先在 27B 与小规模对照里证明哪套数据配方值得放大。</p>
             <ul class="role-grid">
               <li><strong>定义任务</strong><span>把 3D / 2D / CAD 视觉与几何需求拆成可执行、可验收的长程任务</span></li>
               <li><strong>主导造数</strong><span>贯通任务搜索、难度梯度划分、DeepSeek 轨迹蒸馏与清洗合成</span></li>
@@ -510,8 +527,8 @@
             <p>让模型负责编辑决策，让结构化中间表示界定操作范围，让轨迹回放解释失败。</p>
             <ul>
               <li>PPTD 元素级局部编辑 IR</li>
-              <li>双层 Harness 与轨迹归因</li>
-              <li>固定题集并发 A/B 回放</li>
+              <li>多场景风格包与版式约束</li>
+              <li>固定题集回放与轨迹归因</li>
             </ul>
           </article>
 
@@ -522,18 +539,18 @@
             <ul>
               <li>OCCT 几何与运动学验收</li>
               <li>无头渲染审计与越界门禁</li>
-              <li>长上下文盲测与端侧检测基准</li>
+              <li>长上下文盲测与端侧检测评测</li>
             </ul>
           </article>
 
           <article class="capability-card reveal">
             <span class="cap-num">04</span>
-            <h3>受限资源下的推理</h3>
-            <p>控制内核、缓存与显存变量，把模型收益与服务工程收益分别算清。</p>
+            <h3>受限显存推理工程</h3>
+            <p>把模型能力落地到真实显存与吞吐约束下，做稳服务自愈与量化选型。</p>
             <ul>
-              <li>Qwen2.5-7B 5×9 量化成本建模</li>
-              <li>算子内核与前缀缓存污染隔离</li>
-              <li>20G 极限 OOM 恢复与回归测试</li>
+              <li>vLLM 与主流 INT4 量化部署</li>
+              <li>算子内核与缓存行为对比分析</li>
+              <li>单卡显存 OOM 降级与恢复</li>
             </ul>
           </article>
         </div>
@@ -544,35 +561,35 @@
     <section class="closing-band" id="explore" aria-labelledby="closing-title">
       <div class="shell closing-grid">
         <div class="reveal">
-          <p class="kicker">INSPECT THE CODE</p>
-          <h2 id="closing-title">先看代码与对照，<br>再判断工程成色。</h2>
+          <p class="kicker">OPEN REPOSITORIES</p>
+          <h2 id="closing-title">公开仓库一览，<br>直接读代码与笔记。</h2>
         </div>
 
         <div class="closing-body reveal">
-          <p>所有核心方法均对应可查证的公开仓库：后训练消融与论文复盘、PPTD 结构化编辑与双层 Harness 源码、端侧检测基准，以及 5×9 量化推理矩阵脚本。</p>
+          <p>每个方向都对应可直接查阅的公开仓库——涵盖 3D 后训练研究笔记、PPTD 文档生成与编辑系统、端侧视觉检测扩展，以及单卡多语种菜单拍照翻译服务。</p>
           <div class="closing-links">
-            <a href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">
-              <span>GITHUB PROFILE</span>
-              <strong>github.com/ZhuojuLi</strong>
-              <small>全部公开仓库与主页概览</small>
-              <i aria-hidden="true">↗</i>
-            </a>
             <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">
-              <span>POST-TRAINING NOTES</span>
+              <span>3D AGENT POST-TRAINING</span>
               <strong>3d-animation-research-notes</strong>
-              <small>191 份研究与消融笔记 · 42 篇精读</small>
+              <small>3D / 2D / CAD 后训练研究笔记、数据管线记录与论文精读</small>
               <i aria-hidden="true">↗</i>
             </a>
             <a href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">
-              <span>PPTD AGENT HARNESS</span>
+              <span>AI PPT GENERATION &amp; EDIT</span>
               <strong>ppt-agent-harness</strong>
-              <small>PPTD IR · 双层 Harness · 658 单测</small>
+              <small>基于 PPTD 的 AI PPT 系统：支持新建、扩页、缩页、换主题与元素级局部编辑</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">
+              <span>EMBODIED EDGE PERCEPTION</span>
+              <strong>phanthymotus</strong>
+              <small>具身智能端侧开放词表目标检测评测与语音交互扩展</small>
               <i aria-hidden="true">↗</i>
             </a>
             <a href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">
-              <span>QUANTIZATION &amp; SERVING</span>
+              <span>MULTILINGUAL MENU TRANSLATION</span>
               <strong>menu-serving</strong>
-              <small>5×9 量化矩阵 · 20G OOM 自愈</small>
+              <small>单卡 20G 多语种菜单拍照识别、翻译与原图回填服务</small>
               <i aria-hidden="true">↗</i>
             </a>
           </div>
@@ -585,8 +602,8 @@
     <div class="shell footer-row">
       <span>© 2026 ZhuojuLi · Static · Zero tracking · Built by hand</span>
       <div class="footer-links">
-        <a href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">phanthymotus ↗</a>
-        <a href="#proof">PPTD 对比 ↑</a>
+        <a href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+        <a href="#proof">PPTD 效果 ↑</a>
         <a href="#top">返回顶部 ↑</a>
       </div>
     </div>

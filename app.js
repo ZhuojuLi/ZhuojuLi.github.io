@@ -385,18 +385,24 @@
     }
   }
 
-  // --- 5. PPTD Proof View Tabs ---
-  const proofTabs = [...document.querySelectorAll('[data-proof-view]')];
-  const proofPanels = [...document.querySelectorAll('[data-proof-panel]')];
+  // --- 5. PPTD Proof Multi-Group Tabs ---
+  const proofTabs = [...document.querySelectorAll('[data-tab-group]')];
   proofTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const target = tab.dataset.proofView;
-      proofTabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.proofView === target ? 'true' : 'false'));
-      proofPanels.forEach((p) => {
-        const active = p.dataset.proofPanel === target;
+      const group = tab.dataset.tabGroup;
+      const target = tab.dataset.tabTarget;
+      document.querySelectorAll(`[data-tab-group="${group}"]`).forEach((t) => {
+        t.setAttribute('aria-selected', t.dataset.tabTarget === target ? 'true' : 'false');
+      });
+      document.querySelectorAll(`[data-panel-group="${group}"]`).forEach((p) => {
+        const active = p.dataset.panelId === target;
         p.hidden = !active;
         p.classList.toggle('is-active', active);
       });
+      const heading = document.getElementById(`proof-${group}-heading`);
+      if (heading && tab.dataset.heading) {
+        heading.textContent = tab.dataset.heading;
+      }
     });
   });
 
