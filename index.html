@@ -146,8 +146,8 @@
               <div class="metric-item"><strong>90 / 90</strong><span>1G 极限压测无未捕获异常</span></div>
             </div>
             <div class="case-foot">
-              <span>端到端工程复盘（私有源码）</span>
-              <span class="mono">STAGE I</span>
+              <span>20G 自愈源码 + 5×9 量化基准与图表</span>
+              <a href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">查看仓库 ↗</a>
             </div>
           </article>
 
@@ -160,14 +160,14 @@
             <p class="case-problem"><strong>问题：</strong>长程多工具文档 Agent 只看终稿无法定位根因——文字压页脚究竟是模型布局错，还是文本框渲染自增高绕过静态校验？</p>
             <p class="case-method"><strong>做法：</strong>沉淀内外双层 agent-harness（并发 A/B replay、轨迹 digest、视觉并排图与渲染越界拦截）；搭出三组件 PPT-RSI 实验基线与 PPTD 约束求解研究方案。</p>
             <div class="case-metrics">
-              <div class="metric-item"><strong class="accent">516 / 516</strong><span>离线单测全绿</span></div>
-              <div class="metric-item"><strong>195 / 195</strong><span>字节级一致性校验</span></div>
-              <div class="metric-item"><strong>199</strong><span>PPT-RSI 三组件基线测试通过</span></div>
-              <div class="metric-item"><strong>S ⊆ U</strong><span>PPTD 授权支持集与约束求解方案</span></div>
+              <div class="metric-item"><strong class="accent">500+</strong><span>PPT Agent 离线单测全绿</span></div>
+              <div class="metric-item"><strong>158</strong><span>PPT-RSI 评测/优化测试全绿</span></div>
+              <div class="metric-item"><strong>7 套</strong><span>场景风格包与冻结守卫</span></div>
+              <div class="metric-item"><strong>S ⊆ U</strong><span>PPTD 授权支持集求解方案</span></div>
             </div>
             <div class="case-foot">
-              <span>PPT-RSI 大规模搜索待跑（私有源码）</span>
-              <span class="mono">STAGE II</span>
+              <span>Agent + 双层 Harness + RSI 基线</span>
+              <a href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">查看仓库 ↗</a>
             </div>
           </article>
 
@@ -285,10 +285,28 @@
             <a class="repo-row" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">
               <div class="repo-row-top">
                 <span class="repo-row-name">ZhuojuLi/3d-animation-research-notes</span>
-                <span class="pill pill-ok">MAIN REPO ↗</span>
+                <span class="pill pill-ok">STAGE III ↗</span>
               </div>
               <p>3D / 2D / CAD 视觉代码 Agent 与长上下文后训练的论文精读、数据配方、消融复盘，以及 5 套在线交互展台源仓库。</p>
-              <div class="repo-row-meta">191 份文档 · 42 篇论文精读 · GitHub Pages</div>
+              <div class="repo-row-meta">191 份文档 · 42 篇论文精读 · 5 套交互展台</div>
+            </a>
+
+            <a class="repo-row" href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">
+              <div class="repo-row-top">
+                <span class="repo-row-name">ZhuojuLi/ppt-agent-harness</span>
+                <span class="pill pill-base">STAGE II ↗</span>
+              </div>
+              <p>长程多工具 PPT 生成与受控编辑 Agent、可复用双层 Harness 迭代套件、视觉越界门禁及三组件 PPT-RSI 基线。</p>
+              <div class="repo-row-meta">Python · 500 + 158 离线单测 · Apache-2.0</div>
+            </a>
+
+            <a class="repo-row" href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">
+              <div class="repo-row-top">
+                <span class="repo-row-name">ZhuojuLi/menu-serving</span>
+                <span class="pill pill-ok">STAGE I ↗</span>
+              </div>
+              <p>20G 显存预算下的多语种菜单 OCR + vLLM 单进程自愈服务，含完整 Qwen2.5-7B 5×9 量化推理压测脚本、CSV 与图表。</p>
+              <div class="repo-row-meta">vLLM · AutoRound / AWQ / Marlin · Apache-2.0</div>
             </a>
 
             <a class="repo-row" href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">
