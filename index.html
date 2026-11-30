@@ -3,48 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhuoju Li · 多模态 Agent 后训练与视觉代码系统</title>
-  <meta name="description" content="Zhuoju Li 的个人工程主页：多模态 Agent 后训练、3D / 2D / CAD 视觉代码系统、可验证评测与推理优化。">
-  <meta name="theme-color" content="#F5F6F7">
+  <title>ZhuojuLi · 第四范式 Tech Lead｜3D 与视觉代码 Agent 后训练</title>
+  <meta name="description" content="ZhuojuLi 的个人工程主页：第四范式 Tech Lead，负责 3D / 视觉代码 Agent 后训练全链路、PPTD 结构化文档 Agent 与确定性多模态评测。">
+  <meta name="theme-color" content="#131C26">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header" data-header>
     <div class="shell nav-row">
-      <a class="brand" href="#top">ZhuojuLi<span class="brand-dot" aria-hidden="true"></span></a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#loop">工程闭环</a>
+      <a class="brand" href="#top" aria-label="返回首页">ZhuojuLi<span class="brand-dot" aria-hidden="true"></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">打开导航</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="nav-links" id="site-nav" aria-label="主导航" data-nav>
+        <a href="#thesis">方法论</a>
         <a href="#cases">精选案例</a>
-        <a href="#exhibits">在线展台</a>
-        <a href="#stack">技术栈与仓库</a>
+        <a href="#exhibits">在线展品</a>
+        <a href="#experience">经历与背景</a>
+        <a href="#capabilities">核心能力</a>
+        <a class="nav-cta" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
-      <a class="nav-cta" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 1. Hero -->
-    <section class="hero">
+  <main id="main">
+    <!-- Band 1: Airy Studio Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell hero-grid">
-        <div>
-          <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>AGENT POST-TRAINING · VISUAL CODE SYSTEMS</div>
-          <h1>让 Agent 写出的世界，<br><span class="hl">经得起验收。</span></h1>
-          <p class="hero-sub">我做多模态 Agent 的后训练与视觉代码系统。从 Blender、CadQuery 到 PPT 与端到端多语种推理，生成只是第一步——可回放、可归因、可确定性验证，才算真正交付。</p>
+        <div class="hero-copy reveal is-visible">
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>4PARADIGM TECH LEAD · 3D &amp; VISUAL CODE POST-TRAINING</p>
+          <h1 id="hero-title">从失败轨迹定义训练，<br><span class="hl">用执行结果验收。</span></h1>
+          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码方向 Agent 后训练全链路：个人贯通任务搜索、难度分层、数据清洗合成、确定性评测与多卡训练，先在 27B 验收 DeepSeek 蒸馏配方以挑战 Qwen-Max，过关后等比例扩至 120B+。主导的 PPTD 文档 Agent 对豆包盲评 17/20 不败，对 Kimi 13/20 不败。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#exhibits">看在线展品 →</a>
-            <a class="btn btn-secondary" href="#cases">技术案例</a>
-            <a class="btn btn-secondary" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">研究笔记 ↗</a>
+            <a class="btn btn-primary" href="#cases">看四个工程现场<span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#exhibits">交互式在线展品</a>
+            <a class="btn btn-secondary" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
-          <ul class="hero-tags" aria-label="核心方向">
-            <li>3D / 2D / CAD Agent</li>
-            <li>SFT · Anti-Forgetting · RL</li>
-            <li>Agent Harness &amp; Eval</li>
-            <li>vLLM · Quantization</li>
+          <ul class="hero-tags" aria-label="核心技术方向">
+            <li>3D / 视觉代码后训练</li>
+            <li>DeepSeek 轨迹蒸馏</li>
+            <li>几何与行为验收</li>
+            <li>PPTD 结构化文档 Agent</li>
           </ul>
         </div>
 
-        <div class="viewport-card" aria-label="交互式 3D CAD 视口预览">
+        <div class="viewport-card reveal is-visible" aria-label="交互式 3D CAD 视口预览">
           <div class="vp-bar">
             <span class="vp-label"><strong>VIEWPORT 01</strong> · CAD / AGENT</span>
             <div class="vp-tabs" role="tablist" aria-label="视口模式切换">
@@ -61,154 +70,248 @@
           </div>
           <div class="vp-foot">
             <div class="vp-metric">
-              <span class="vp-metric-key" id="vp-metric-key">LIVE EXHIBITS</span>
-              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">5</span> LIVE DEMOS · 42+32 CAD PARTS</span>
+              <span class="vp-metric-key" id="vp-metric-key">SCALING ROUTE</span>
+              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">27B → 120B+</span> · 5 LIVE DEMOS</span>
             </div>
             <div class="vp-note" id="vp-note">Blender bpy / Three.js / CadQuery 纯代码生成交互世界</div>
           </div>
         </div>
       </div>
+
+      <div class="shell hero-footnote" aria-hidden="true">
+        <span>01 / PORTFOLIO · 4PARADIGM · PITT M.S. · XMU B.S.</span>
+        <span>SCROLL TO INSPECT ↓</span>
+      </div>
     </section>
 
-    <!-- 2. Engineering Loop -->
-    <section class="section" id="loop">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <p class="kicker">THE ENGINEERING LOOP</p>
-            <h2>从定位系统瓶颈，到真正改变模型权重</h2>
-          </div>
-          <p class="section-desc">贯穿三个项目的同一套方法论：先用控变量与轨迹搞清错在哪一层，再决定修推理系统、加外层门禁，还是直接做权重后训练。</p>
+    <!-- Band 2: Full-Bleed Dark Steel Story Band -->
+    <section class="story-band" id="thesis" aria-labelledby="thesis-title">
+      <div class="story-marquee" aria-hidden="true">
+        <div>TRAJECTORY MINING / DIFFICULTY STRATIFICATION / DETERMINISTIC VERIFICATION / FULL-PARAMETER SFT / BEHAVIORAL EVAL / TRAJECTORY MINING / DIFFICULTY STRATIFICATION / DETERMINISTIC VERIFICATION / FULL-PARAMETER SFT / BEHAVIORAL EVAL /</div>
+      </div>
+      <div class="shell story-shell">
+        <div class="story-copy reveal">
+          <p class="kicker">TRAINING THESIS</p>
+          <h2 id="thesis-title">先定义什么叫做对，<br>再决定训练什么。</h2>
+          <p class="story-lead">轨迹不是越长越好；按难度分层，才能看清模型在哪一步开始失手。用确定性验证筛出可靠轨迹，再用全参训练改变行为，最后回到执行现场检验增益。</p>
+          <a class="story-link" href="#cases">查看四个工程现场<span aria-hidden="true">↓</span></a>
         </div>
 
-        <div class="loop-box">
-          <div class="loop-track" role="tablist" aria-label="工程演进四步">
-            <button type="button" class="loop-node" role="tab" aria-selected="false">
-              <span class="loop-num"><span>01</span><span>SERVING</span></span>
-              <h3>控变量归因</h3>
-              <p>20G 显存预算内拆解模型、kernel、缓存与渲染收益。</p>
-            </button>
-            <button type="button" class="loop-node" role="tab" aria-selected="false">
-              <span class="loop-num"><span>02</span><span>HARNESS</span></span>
-              <h3>轨迹级回测</h3>
-              <p>固定题集并发 A/B，把每次渲染失败沉淀为自动化门禁。</p>
-            </button>
-            <button type="button" class="loop-node" role="tab" aria-selected="false">
-              <span class="loop-num"><span>03</span><span>VERIFIER</span></span>
-              <h3>确定性验收</h3>
-              <p>OCCT 几何/运动学、无头渲染与 256K 无尘室盲测。</p>
-            </button>
-            <button type="button" class="loop-node" role="tab" aria-selected="true">
-              <span class="loop-num"><span>04</span><span>WEIGHTS</span></span>
-              <h3>权重后训练</h3>
-              <p>长上下文全参 SFT、防遗忘消融与在研 Repair-RL。</p>
-            </button>
+        <div class="pipeline-panel reveal" aria-label="从任务挖掘到规模扩容的五步闭环">
+          <div class="pipeline-head">
+            <span class="pipeline-tag"><i aria-hidden="true"></i>POST-TRAINING LOOP</span>
+            <strong class="pipeline-readout" id="pipeline-readout">STEP 01 / 05 · TASK MINING</strong>
           </div>
 
-          <div class="loop-detail" aria-live="polite">
-            <div class="loop-detail-copy">
-              <div class="loop-detail-head">
-                <strong id="loop-detail-title">04 · 权重级后训练（SFT · Anti-Forgetting · Repair-RL）</strong>
-                <span class="pill pill-wip" id="loop-detail-pill">IN PROGRESS · RL/RFT</span>
-              </div>
-              <p id="loop-detail-copy"></p>
-            </div>
-            <a class="loop-detail-link" id="loop-detail-link" href="#case-03">查看 3D/CAD 后训练案例 ↓</a>
-          </div>
+          <ol class="pipeline-steps" role="tablist" aria-label="训练闭环步骤">
+            <li>
+              <button type="button" class="pipeline-step" role="tab" aria-selected="true" data-step="0" data-code="STEP 01 / 05 · TASK MINING">
+                <span class="step-num">01</span>
+                <span class="step-body"><strong>挖掘任务</strong><small>从真实 3D / 2D / CAD 视觉代码任务中搜索长程样本</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="1" data-code="STEP 02 / 05 · DIFFICULTY TIERS">
+                <span class="step-num">02</span>
+                <span class="step-body"><strong>划分梯度</strong><small>按任务难度组织样本与 DeepSeek 高难蒸馏轨迹</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="2" data-code="STEP 03 / 05 · OCCT & RENDER GATE">
+                <span class="step-num">03</span>
+                <span class="step-body"><strong>验证产物</strong><small>运行代码并核验无头渲染与 OCCT 几何约束</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="3" data-code="STEP 04 / 05 · FULL-PARAM SFT">
+                <span class="step-num">04</span>
+                <span class="step-body"><strong>训练行为</strong><small>用多卡全参消融检验配方与通用锚点防遗忘策略</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="4" data-code="STEP 05 / 05 · 27B → 120B+ GATE">
+                <span class="step-num">05</span>
+                <span class="step-body"><strong>决定扩容</strong><small>以 300 题综合盲测与行为验收决定 120B+ 规模投入</small></span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="pipeline-progress" aria-hidden="true"><i id="pipeline-progress-bar"></i></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Selected Cases -->
-    <section class="section" id="cases">
+    <!-- Band 3: Editorial Asymmetric 2x2 Poster Cases -->
+    <section class="section section-cases" id="cases" aria-labelledby="cases-title">
       <div class="shell">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="kicker">SELECTED CASES</p>
-            <h2>三个递进工程案例</h2>
+            <h2 id="cases-title">从模型权重到可交互成果，<br>四个现场。</h2>
           </div>
-          <p class="section-desc">从单步视觉推理管线、长程文档 Agent Harness，一路推进到纯代码 3D / CAD 智能体的后训练与行为消融。</p>
+          <p class="section-desc">先看 3D 视觉代码后训练与 PPTD 文档 Agent 两项主线，再看支撑训练决策的确定性验证体系，以及显存受限时的量化部署取舍。</p>
         </div>
 
-        <div class="cases-grid">
-          <article class="case-card" id="case-01">
-            <div class="case-top">
-              <span class="case-id">CASE 01 · SERVING</span>
-              <span class="pill pill-ok">VERIFIED</span>
+        <div class="editorial-cases">
+          <!-- Case 01: Featured Full-Bleed Selection Orange Poster -->
+          <details class="poster-card poster-featured reveal" id="case-01" open>
+            <summary>
+              <div class="poster-meta">
+                <span class="poster-num">01</span>
+                <span class="poster-domain">3D AGENT POST-TRAINING · FLAGSHIP</span>
+              </div>
+              <h3>把视觉代码能力<br>训进权重</h3>
+              <p class="poster-summary">在 27B 上蒸馏 DeepSeek 挑战 Qwen-Max：用几何与执行结果验收长程代码，而不是让模型为自己的答案打分。</p>
+              <ul class="poster-highlights" aria-label="核心数据">
+                <li>27B → 120B+ 路线</li>
+                <li>300 题零失败 · 对基座净胜</li>
+                <li>191 份公开研究笔记</li>
+              </ul>
+              <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
+            </summary>
+            <div class="poster-detail">
+              <div class="detail-row">
+                <span class="detail-label">问题判断</span>
+                <p>通用 NLL 没有变差，工具调用和停机行为却会悄悄退化。对 3D / 视觉代码 Agent，训练是否成功要过两道关：产物满足视觉与几何约束，模型也保留完成任务所需的通用行为。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">架构与产出</span>
+                <p>个人全链路负责 3D 领域造数管线：任务搜索挖掘、难度梯度划分、清洗合成，蒸馏 DeepSeek 高难长程轨迹，并贯通确定性评测与 256K / 384K 多卡全参消融。9B 实验加入 10% 通用锚点后，并行工具调用由 2/20 升至 5/20，空队列干净停机由 0/3 升至 3/3。27B 配方验证过关后，等比例放大参与 120B+ 大模型后训练。</p>
+              </div>
+              <ul class="tech-chips">
+                <li>DeepSeek 轨迹蒸馏</li>
+                <li>256K / 384K 全参 SFT</li>
+                <li>通用锚点消融</li>
+                <li>BenchCAD 2.1</li>
+                <li>256K 四方盲测</li>
+              </ul>
+              <a class="poster-link" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">阅读训练与消融笔记 ↗</a>
             </div>
-            <h3>20G 菜单翻译管线与量化推理基准</h3>
-            <p class="case-problem"><strong>问题：</strong>多语种密集菜单 OCR + 7B 翻译 + 像素回填在 20G 显存下易发生 ORT arena 碎片楔死与引擎崩溃，且工程改动与模型升级收益混杂。</p>
-            <p class="case-method"><strong>做法：</strong>单变量对照拆开工程与模型增益，收敛 2560² 输入尺寸并建 OOM 自愈降级链；延伸搭建 Qwen2.5-7B 5×9 量化矩阵，实锤 kernel 与 prefix cache 两处反直觉陷阱。</p>
-            <div class="case-metrics">
-              <div class="metric-item"><strong class="accent">9.3×</strong><span>同 AWQ 权重 marlin vs naive</span></div>
-              <div class="metric-item"><strong>11×</strong><span>固定 seed prefix cache 污染</span></div>
-              <div class="metric-item"><strong>+1.77 / +1.6</strong><span>工程 / 模型单变量拆分</span></div>
-              <div class="metric-item"><strong>90 / 90</strong><span>1G 极限压测无未捕获异常</span></div>
-            </div>
-            <div class="case-foot">
-              <span>20G 自愈源码 + 5×9 量化基准与图表</span>
-              <a href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">查看仓库 ↗</a>
-            </div>
-          </article>
+          </details>
 
-          <article class="case-card" id="case-02">
-            <div class="case-top">
-              <span class="case-id">CASE 02 · HARNESS</span>
-              <span class="pill pill-base">BASELINE · PPT-RSI</span>
+          <!-- Case 02: Flagship PPTD Structured Agent -->
+          <details class="poster-card reveal" id="case-02">
+            <summary>
+              <div class="poster-meta">
+                <span class="poster-num">02</span>
+                <span class="poster-domain">STRUCTURED AGENT · PPTD IR</span>
+              </div>
+              <h3>移动一段文字，<br>不必重写整页</h3>
+              <p class="poster-summary">跳过纯提示词与脆弱的 SVG 路线，引入 PPTD 元素级中间表示：模型决定改哪个元素，渲染门禁检查改完有没有越界。</p>
+              <ul class="poster-highlights" aria-label="核心数据">
+                <li class="is-accent">盲评豆包 17/20 不败</li>
+                <li class="is-accent">盲评 Kimi 13/20 不败</li>
+                <li>658 项离线单测全绿</li>
+              </ul>
+              <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
+            </summary>
+            <div class="poster-detail">
+              <div class="detail-row">
+                <span class="detail-label">问题判断</span>
+                <p>把一段话移到另一页，本质是操作可寻址元素，而不是让模型重读并复写整页正文——复写既低效，又有概率引发内容静默篡改与版式偏移。系统调研多条路线后，我把核心选型落在中间表示上，而非堆叠提示词。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">架构与产出</span>
+                <p>引入 PPTD 结构化中间表示，将局部编辑精确约束为元素级操作；搭建双层 Agent Harness，以固定题集并发 A/B 回放定位决策偏差，在渲染端硬拦截文字越界；用 500 + 158 项离线单测守住操作语义，并以三组件 PPT-RSI 基线量化每次改动收益。</p>
+              </div>
+              <ul class="tech-chips">
+                <li>PPTD IR</li>
+                <li>Dual-Layer Harness</li>
+                <li>Visual Gate</li>
+                <li>PPT-RSI</li>
+              </ul>
+              <a class="poster-link" href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">查看开源仓库 ↗</a>
             </div>
-            <h3>PPT 生成与局部编辑双层 Harness</h3>
-            <p class="case-problem"><strong>问题：</strong>长程多工具文档 Agent 只看终稿无法定位根因——文字压页脚究竟是模型布局错，还是文本框渲染自增高绕过静态校验？</p>
-            <p class="case-method"><strong>做法：</strong>沉淀内外双层 agent-harness（并发 A/B replay、轨迹 digest、视觉并排图与渲染越界拦截）；搭出三组件 PPT-RSI 实验基线与 PPTD 约束求解研究方案。</p>
-            <div class="case-metrics">
-              <div class="metric-item"><strong class="accent">500+</strong><span>PPT Agent 离线单测全绿</span></div>
-              <div class="metric-item"><strong>158</strong><span>PPT-RSI 评测/优化测试全绿</span></div>
-              <div class="metric-item"><strong>7 套</strong><span>场景风格包与冻结守卫</span></div>
-              <div class="metric-item"><strong>S ⊆ U</strong><span>PPTD 授权支持集求解方案</span></div>
-            </div>
-            <div class="case-foot">
-              <span>Agent + 双层 Harness + RSI 基线</span>
-              <a href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">查看仓库 ↗</a>
-            </div>
-          </article>
+          </details>
 
-          <article class="case-card" id="case-03">
-            <div class="case-top">
-              <span class="case-id">CASE 03 · POST-TRAIN</span>
-              <span class="pill pill-wip">RL/RFT · WIP</span>
+          <!-- Case 03: Deterministic Eval & Verifiers -->
+          <details class="poster-card reveal" id="case-03">
+            <summary>
+              <div class="poster-meta">
+                <span class="poster-num">03</span>
+                <span class="poster-domain">DETERMINISTIC EVAL &amp; VERIFIERS</span>
+              </div>
+              <h3>让几何约束<br>参与模型验收</h3>
+              <p class="poster-summary">看起来像，不等于装得上、动得对。用 OCCT 几何内核验算、无头渲染审计与隔离盲测，为训练与选型提供硬信号。</p>
+              <ul class="poster-highlights" aria-label="核心数据">
+                <li>BenchCAD 2.1 · OCCT</li>
+                <li>256K 四方盲测</li>
+                <li>5 套在线交互展台</li>
+              </ul>
+              <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
+            </summary>
+            <div class="poster-detail">
+              <div class="detail-row">
+                <span class="detail-label">问题判断</span>
+                <p>单张截图只能说明某个视角下的外观，不能证明机构满足配合间隙与运动约束。把可计算的几何正确性与需要比较的视觉质量拆开，模型选型才不会被一张好看的渲染图左右。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">架构与产出</span>
+                <p>以 OCCT 核验 3D 几何干涉与运动学，以无头浏览器零报错审计可见产物；在 realhard6、hell6 与 Frontier v3.0 上组织隔离的四方盲测，并将结果打包为离线交互展台公开检视。另以 vop220 固定端侧开放词表检测的复现基准。</p>
+              </div>
+              <ul class="tech-chips">
+                <li>OCCT</li>
+                <li>Headless Rendering</li>
+                <li>Blind Eval</li>
+                <li>vop220</li>
+              </ul>
+              <a class="poster-link" href="https://zhuojuli.github.io/3d-animation-research-notes/" target="_blank" rel="noopener">进入在线展台 ↗</a>
             </div>
-            <h3>3D / 2D / CAD 视觉代码 Agent 后训练</h3>
-            <p class="case-problem"><strong>问题：</strong>外层 Harness 与门禁无法提升模型自身的空间规划与复杂纠错上限；而纯专域 SFT 虽不涨通用 NLL，却会悄悄破坏并行工具调用与停机行为。</p>
-            <p class="case-method"><strong>做法：</strong>打通 256K+HCPF 全参 SFT 与 OCCT/WebGL 确定性盲测；9B 消融验证 10% 通用锚点对行为保留的因果作用，并正推进短锚对照与 Verifier 驱动的 Repair-RL / RFT。</p>
-            <div class="case-metrics">
-              <div class="metric-item"><strong class="accent">2/20 → 5/20</strong><span>9B+10% 锚点 20 题并行工具调用</span></div>
-              <div class="metric-item"><strong class="accent">0/3 → 3/3</strong><span>空队列干净停机恢复</span></div>
-              <div class="metric-item"><strong>256K</strong><span>原生窗口四方盲测与 OCCT 验收</span></div>
-              <div class="metric-item"><strong>191 / 42</strong><span>公开研究笔记 / 论文精读</span></div>
+          </details>
+
+          <!-- Case 04: Concise Supporting Case — Serving & Quantization -->
+          <details class="poster-card reveal" id="case-04">
+            <summary>
+              <div class="poster-meta">
+                <span class="poster-num">04</span>
+                <span class="poster-domain">LLM SERVING &amp; QUANTIZATION</span>
+              </div>
+              <h3>同一份权重，<br>两种推理成本</h3>
+              <p class="poster-summary">同一份 AWQ 权重，换内核可差 9.3×。先隔离算子内核与前缀缓存污染，再评估量化与显存预算的真实收益。</p>
+              <ul class="poster-highlights" aria-label="核心数据">
+                <li>AWQ 内核差 9.3×</li>
+                <li>Prefix Cache 11×</li>
+                <li>20G 极限 OOM 90/90</li>
+              </ul>
+              <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
+            </summary>
+            <div class="poster-detail">
+              <div class="detail-row">
+                <span class="detail-label">问题判断</span>
+                <p>位宽不能单独预测线上成本。若不控制算子内核和前缀缓存状态，基准测出的可能是执行路径差异，而非量化算法本身的部署收益。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">架构与产出</span>
+                <p>为 Qwen2.5-7B 建立 5×9 量化成本矩阵，拆出同权重 marlin vs naive 9.3× 吞吐差异与固定 seed 导致的 11× 前缀缓存污染效应。在 20G 多语种菜单翻译服务中单变量拆分工程与模型收益，90 次极限 OOM 压测全部自愈恢复。</p>
+              </div>
+              <ul class="tech-chips">
+                <li>AWQ / AutoRound</li>
+                <li>Marlin Kernel</li>
+                <li>Prefix Cache</li>
+                <li>OOM Recovery</li>
+              </ul>
+              <a class="poster-link" href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">查看基准与源码 ↗</a>
             </div>
-            <div class="case-foot">
-              <span>公开笔记与 5 套在线展台</span>
-              <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">查看仓库 ↗</a>
-            </div>
-          </article>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- 4. Live Interactive Exhibits -->
-    <section class="section" id="exhibits">
+    <!-- Band 4: Live Interactive Exhibits -->
+    <section class="section section-alt" id="exhibits" aria-labelledby="exhibits-title">
       <div class="shell">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="kicker">LIVE INTERACTIVE EXHIBITS</p>
-            <h2>5 套可直接在浏览器里玩的实测展品</h2>
+            <h2 id="exhibits-title">5 套可在浏览器直接验的<br>实测展品。</h2>
           </div>
-          <p class="section-desc">全部为纯静态离线打包的真实运行产物与交互工具，点击直接进入 3D GLB 旋转、物理仿真与参数实验室。</p>
+          <p class="section-desc">全部为纯静态离线打包的真实运行产物与交互工具，点击直接进入 3D GLB 旋转、物理仿真与后训练参数实验室。</p>
         </div>
 
         <div class="exhibits-top">
-          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/frontier-v3-pilot-20261128/" target="_blank" rel="noopener">
+          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/frontier-v3-pilot-20261128/" target="_blank" rel="noopener">
             <div class="exhibit-media">
-              <img src="./assets/exhibits/frontier-v3.jpg" alt="Frontier v3.0 4-Case 试点互动展台">
+              <img src="./assets/exhibits/frontier-v3.jpg" alt="Frontier v3.0 4-Case 试点互动展台" loading="lazy">
               <span class="demo-chip">LIVE DEMO ↗</span>
             </div>
             <div class="exhibit-body">
@@ -219,9 +322,9 @@
             </div>
           </a>
 
-          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/post-training-params-handbook/" target="_blank" rel="noopener">
+          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/post-training-params-handbook/" target="_blank" rel="noopener">
             <div class="exhibit-media is-contain">
-              <img src="./assets/exhibits/handbook.png" alt="大模型后训练参数零基础实战手册">
+              <img src="./assets/exhibits/handbook.png" alt="大模型后训练参数零基础实战手册" loading="lazy">
               <span class="demo-chip">LIVE LAB ↗</span>
             </div>
             <div class="exhibit-body">
@@ -234,9 +337,9 @@
         </div>
 
         <div class="exhibits-bottom">
-          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/realhard6-256k-20261127/" target="_blank" rel="noopener">
+          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/realhard6-256k-20261127/" target="_blank" rel="noopener">
             <div class="exhibit-media is-dark">
-              <img src="./assets/exhibits/realhard6.jpg" alt="BenchCAD 2.1 × 3DCodeFactory 四方盲测">
+              <img src="./assets/exhibits/realhard6.jpg" alt="BenchCAD 2.1 × 3DCodeFactory 四方盲测" loading="lazy">
               <span class="demo-chip">LIVE DEMO ↗</span>
             </div>
             <div class="exhibit-body">
@@ -247,9 +350,9 @@
             </div>
           </a>
 
-          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/hell6-benchcad-20261127/" target="_blank" rel="noopener">
+          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/hell6-benchcad-20261127/" target="_blank" rel="noopener">
             <div class="exhibit-media is-contain">
-              <img src="./assets/exhibits/hell6-cad.jpg" alt="6 道 BenchCAD 地狱级 3D CAD 挑战">
+              <img src="./assets/exhibits/hell6-cad.jpg" alt="6 道 BenchCAD 地狱级 3D CAD 挑战" loading="lazy">
               <span class="demo-chip">LIVE DEMO ↗</span>
             </div>
             <div class="exhibit-body">
@@ -260,9 +363,9 @@
             </div>
           </a>
 
-          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/xhs-v2-cases-20261127/" target="_blank" rel="noopener">
+          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/xhs-v2-cases-20261127/" target="_blank" rel="noopener">
             <div class="exhibit-media">
-              <img src="./assets/exhibits/xhs-v2.jpg" alt="2D / CAD 高难双轨 Cases 同题对比台">
+              <img src="./assets/exhibits/xhs-v2.jpg" alt="2D / CAD 高难双轨 Cases 同题对比台" loading="lazy">
               <span class="demo-chip">LIVE DEMO ↗</span>
             </div>
             <div class="exhibit-body">
@@ -276,71 +379,157 @@
       </div>
     </section>
 
-    <!-- 5. Public Repos & Capabilities -->
-    <section class="section" id="stack">
-      <div class="shell stack-grid">
-        <div class="panel">
-          <h3>公开仓库</h3>
-          <div class="repo-cards">
-            <a class="repo-row" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">
-              <div class="repo-row-top">
-                <span class="repo-row-name">ZhuojuLi/3d-animation-research-notes</span>
-                <span class="pill pill-ok">STAGE III ↗</span>
-              </div>
-              <p>3D / 2D / CAD 视觉代码 Agent 与长上下文后训练的论文精读、数据配方、消融复盘，以及 5 套在线交互展台源仓库。</p>
-              <div class="repo-row-meta">191 份文档 · 42 篇论文精读 · 5 套交互展台</div>
-            </a>
-
-            <a class="repo-row" href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">
-              <div class="repo-row-top">
-                <span class="repo-row-name">ZhuojuLi/ppt-agent-harness</span>
-                <span class="pill pill-base">STAGE II ↗</span>
-              </div>
-              <p>长程多工具 PPT 生成与受控编辑 Agent、可复用双层 Harness 迭代套件、视觉越界门禁及三组件 PPT-RSI 基线。</p>
-              <div class="repo-row-meta">Python · 500 + 158 离线单测 · Apache-2.0</div>
-            </a>
-
-            <a class="repo-row" href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">
-              <div class="repo-row-top">
-                <span class="repo-row-name">ZhuojuLi/menu-serving</span>
-                <span class="pill pill-ok">STAGE I ↗</span>
-              </div>
-              <p>20G 显存预算下的多语种菜单 OCR + vLLM 单进程自愈服务，含完整 Qwen2.5-7B 5×9 量化推理压测脚本、CSV 与图表。</p>
-              <div class="repo-row-meta">vLLM · AutoRound / AWQ / Marlin · Apache-2.0</div>
-            </a>
-
-            <a class="repo-row" href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">
-              <div class="repo-row-top">
-                <span class="repo-row-name">ZhuojuLi/phanthymotus</span>
-                <span class="pill pill-base">EMBODIED FORK ↗</span>
-              </div>
-              <p>具身智能端侧开放词表视觉检测可复现评测基准（vop220）与端侧低延迟语音交互扩展分支。</p>
-              <div class="repo-row-meta">Python · Open-Vocab Detection · Edge TTS · Apache-2.0</div>
-            </a>
+    <!-- Band 5: Experience & Education -->
+    <section class="section section-experience" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">EXPERIENCE &amp; BACKGROUND</p>
+            <h2 id="experience-title">工作经历与教育背景</h2>
           </div>
+          <p class="section-desc">从量化推理与评测基准，到负责 3D / 视觉代码方向 Agent 后训练，始终用可复现的执行结果决定下一步算力投入。</p>
         </div>
 
-        <div class="panel">
-          <h3>核心能力栈</h3>
-          <div class="stack-groups">
-            <div>
-              <div class="stack-group-label">AGENT POST-TRAINING &amp; DATA</div>
-              <div class="tag-cloud">
-                <span>PyTorch</span><span>Megatron</span><span>ms-swift</span><span>Full SFT / LoRA</span><span>Static YaRN 256K</span><span>Repair-RL / RFT</span>
+        <article class="timeline-card reveal">
+          <div class="timeline-date">
+            <span>2025.09</span>
+            <i aria-hidden="true"></i>
+            <span>至今</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-head">
+              <div>
+                <p class="timeline-org">第四范式 · 4PARADIGM</p>
+                <h3>Tech Lead（3D / 视觉代码 Agent 后训练方向负责人）</h3>
               </div>
+              <span class="current-badge">CURRENT</span>
             </div>
-            <div>
-              <div class="stack-group-label">VISUAL CODE &amp; DETERMINISTIC VERIFIERS</div>
-              <div class="tag-cloud">
-                <span>Blender bpy</span><span>Three.js</span><span>CadQuery / OCCT</span><span>Canvas 2D</span><span>Playwright</span><span>Agent Harness</span>
-              </div>
-            </div>
-            <div>
-              <div class="stack-group-label">INFERENCE &amp; QUANTIZATION</div>
-              <div class="tag-cloud">
-                <span>vLLM</span><span>AutoRound / AWQ / GPTQ</span><span>Marlin Kernel</span><span>KV / Prefix Cache</span><span>ONNX Runtime</span>
-              </div>
-            </div>
+            <p class="timeline-summary">负责 3D / 视觉代码方向 Agent 后训练全链路：个人独立完成任务搜索、难度分层、数据清洗与轨迹蒸馏、确定性评测搭建以及多卡训练消融。职责不仅是交付权重，更是在向 120B+ 扩大算力投入前，用 27B 与小规模对照证明哪套数据配方值得放大。</p>
+            <ul class="role-grid">
+              <li><strong>定义任务</strong><span>把 3D / 2D / CAD 视觉与几何需求拆成可执行、可验收的长程任务</span></li>
+              <li><strong>主导造数</strong><span>贯通任务搜索、难度梯度划分、DeepSeek 轨迹蒸馏与清洗合成</span></li>
+              <li><strong>训练决策</strong><span>用多卡全参消融区分专项增益与通用工具调用 / 停机退化</span></li>
+              <li><strong>交付证据</strong><span>以固定题集、在线交互展品和公开研究笔记呈现能力边界</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="education-block reveal">
+          <div class="edu-intro">
+            <p class="kicker">EDUCATION</p>
+            <h3>研究方法与工程落地并重</h3>
+            <p>本科毕业于厦门大学，硕士毕业于匹兹堡大学；持续把系统化的研究判断落在可复现的模型实验与工程交付上。</p>
+          </div>
+          <div class="edu-cards">
+            <article class="edu-card">
+              <span class="edu-degree">GRADUATE · M.S.</span>
+              <h4>匹兹堡大学</h4>
+              <p>University of Pittsburgh · 硕士</p>
+            </article>
+            <article class="edu-card">
+              <span class="edu-degree">UNDERGRADUATE · B.S.</span>
+              <h4>厦门大学</h4>
+              <p>Xiamen University · 本科</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Problem-Oriented Capabilities -->
+    <section class="section section-alt" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">CAPABILITIES</p>
+            <h2 id="capabilities-title">核心能力</h2>
+          </div>
+          <p class="section-desc">按解决问题的能力组织技术栈，而不是把框架与工具名堆成一面墙。</p>
+        </div>
+
+        <div class="capability-grid">
+          <article class="capability-card reveal">
+            <span class="cap-num">01</span>
+            <h3>数据配方与后训练</h3>
+            <p>从任务难度而非样本数量出发，决定蒸馏什么、保留什么、如何等比例放大。</p>
+            <ul>
+              <li>高难长程轨迹挖掘、分层与合成</li>
+              <li>256K / 384K 多卡全参 SFT</li>
+              <li>通用锚点与行为防遗忘消融</li>
+            </ul>
+          </article>
+
+          <article class="capability-card reveal">
+            <span class="cap-num">02</span>
+            <h3>结构化 Agent 架构</h3>
+            <p>让模型负责编辑决策，让结构化中间表示界定操作范围，让轨迹回放解释失败。</p>
+            <ul>
+              <li>PPTD 元素级局部编辑 IR</li>
+              <li>双层 Harness 与轨迹归因</li>
+              <li>固定题集并发 A/B 回放</li>
+            </ul>
+          </article>
+
+          <article class="capability-card reveal">
+            <span class="cap-num">03</span>
+            <h3>多模态验证与评测</h3>
+            <p>为几何、渲染与工具行为分别选择确定性判据，不让一个总分掩盖关键退化。</p>
+            <ul>
+              <li>OCCT 几何与运动学验收</li>
+              <li>无头渲染审计与越界门禁</li>
+              <li>长上下文盲测与端侧检测基准</li>
+            </ul>
+          </article>
+
+          <article class="capability-card reveal">
+            <span class="cap-num">04</span>
+            <h3>受限资源下的推理</h3>
+            <p>控制内核、缓存与显存变量，把模型收益与服务工程收益分别算清。</p>
+            <ul>
+              <li>Qwen2.5-7B 5×9 量化成本建模</li>
+              <li>算子内核与前缀缓存污染隔离</li>
+              <li>20G 极限 OOM 恢复与回归测试</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Full-Bleed Dark Steel Closing -->
+    <section class="closing-band" id="explore" aria-labelledby="closing-title">
+      <div class="shell closing-grid">
+        <div class="reveal">
+          <p class="kicker">INSPECT THE WORK</p>
+          <h2 id="closing-title">先动手验一个结果，<br>再回看技术选择。</h2>
+        </div>
+
+        <div class="closing-body reveal">
+          <p>打开浏览器，直接操作 3D、2D 与 CAD 展品；再到 GitHub 查看训练笔记、评测基线、PPTD Harness 与量化源码，沿着一个结果追到它背后的工程决策。</p>
+          <div class="closing-links">
+            <a href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">
+              <span>GITHUB PROFILE</span>
+              <strong>github.com/ZhuojuLi</strong>
+              <small>全部公开仓库与主页概览</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">
+              <span>POST-TRAINING &amp; EXHIBITS</span>
+              <strong>3d-animation-research-notes</strong>
+              <small>191 份研究笔记 · 5 套在线展台</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">
+              <span>PPTD AGENT HARNESS</span>
+              <strong>ppt-agent-harness</strong>
+              <small>豆包 17/20 · Kimi 13/20 · 658 单测</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">
+              <span>QUANTIZATION &amp; SERVING</span>
+              <strong>menu-serving</strong>
+              <small>5×9 量化矩阵 · 20G 自愈服务</small>
+              <i aria-hidden="true">↗</i>
+            </a>
           </div>
         </div>
       </div>
@@ -349,15 +538,15 @@
 
   <footer class="site-footer">
     <div class="shell footer-row">
-      <span>ZhuojuLi · Static · No tracking · Built by hand</span>
+      <span>© 2026 ZhuojuLi · Static · Zero tracking · Built by hand</span>
       <div class="footer-links">
-        <a href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">phanthymotus ↗</a>
         <a href="https://zhuojuli.github.io/3d-animation-research-notes/" target="_blank" rel="noopener">全部展台归档 ↗</a>
-        <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">研究笔记 ↗</a>
+        <a href="#top">返回顶部 ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>

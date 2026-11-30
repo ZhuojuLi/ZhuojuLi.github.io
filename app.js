@@ -1,7 +1,49 @@
 (() => {
   'use strict';
 
-  // --- 1. Interactive 3D CAD Viewport 01 (Procedural Flange + Involute Gear + Bolt Ring) ---
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- 1. Mobile Navigation Toggle ---
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const navMenu = document.querySelector('[data-nav]');
+  if (navToggle && navMenu) {
+    const closeNav = () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navMenu.classList.remove('is-open');
+    };
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      navMenu.classList.toggle('is-open', !expanded);
+    });
+    navMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNav();
+    });
+  }
+
+  // --- 2. Scroll Reveal (with fail-safe) ---
+  const reveals = [...document.querySelectorAll('.reveal')];
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -36px 0px', threshold: 0.05 }
+    );
+    reveals.forEach((el) => {
+      if (!el.classList.contains('is-visible')) io.observe(el);
+    });
+  }
+
+  // --- 3. Interactive 3D CAD Viewport 01 ---
   const canvas = document.getElementById('vp-canvas');
   const tabs = [...document.querySelectorAll('.vp-tab')];
   const metricKey = document.getElementById('vp-metric-key');
@@ -11,8 +53,8 @@
 
   const MODES = {
     mesh: {
-      key: 'LIVE EXHIBITS',
-      val: '<span class="num-accent">5</span> LIVE DEMOS · 42+32 CAD PARTS',
+      key: 'SCALING ROUTE',
+      val: '<span class="num-accent">27B → 120B+</span> · 5 LIVE DEMOS',
       note: 'Blender bpy / Three.js / CadQuery 纯代码生成交互世界',
       badge: 'ISO 35.26° · WIREFRAME',
       orange: true,
@@ -20,14 +62,14 @@
     verify: {
       key: 'OCCT VERIFIER',
       val: '<span class="num-accent">0.0 mm³</span> INTERFERENCE · PASS',
-      note: '逐零件几何选中与运动学干涉验收，先过确定性门禁再交付',
+      note: '逐零件几何干涉与运动学验收，先过确定性门禁再放行',
       badge: 'GEOMETRY PASS ✓',
       orange: false,
     },
     replay: {
       key: 'HARNESS TRACE',
       val: 'STEP <span class="num-accent" id="vp-step-num">064</span> / 128 · REPLAYABLE',
-      note: '工具调用与装配过程全轨迹可回放，失败用例自动沉淀回归集',
+      note: '长程工具调用全轨迹回放，把失败案例沉淀为回归门禁',
       badge: 'TRACE REPLAY',
       orange: true,
     },
@@ -44,13 +86,13 @@
   let modeStart = performance.now();
   let paused = false;
   let angle = 0.55;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function setMode(mode) {
     currentMode = mode;
     modeStart = performance.now();
     tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.mode === mode ? 'true' : 'false'));
     const cfg = MODES[mode];
+    if (!cfg) return;
     metricKey.textContent = cfg.key;
     metricVal.innerHTML = cfg.val;
     vpNote.textContent = cfg.note;
@@ -71,7 +113,6 @@
     vpCard.addEventListener('mouseleave', () => { paused = false; });
   }
 
-  // Geometry builders in local 3D (x, y, z) where z is vertical axis
   function makeCircleEdges(r, z, segs) {
     const edges = [];
     for (let i = 0; i < segs; i++) {
@@ -201,10 +242,8 @@
       angle += currentMode === 'mesh' ? 0.0045 : 0.0022;
     }
 
-    // Subtle ground datum rings
     drawEdges(ctx, makeCircleEdges(88, -46, 40), angle * 0.25, cx, cy, scale, 0, 'rgba(147,164,184,0.16)', 1, [3, 4], 0);
 
-    // Axis triad (bottom-left)
     const ox = 30, oy = h - 26;
     ctx.save();
     ctx.lineWidth = 1.4;
@@ -240,7 +279,6 @@
         }
         drawEdges(ctx, p.edges, angle, cx, cy, scale, 0, color, width, null, 0);
       });
-      // Checklist overlay on right edge
       ctx.save();
       ctx.font = '600 10.5px ui-monospace, monospace';
       PARTS.forEach((p, idx) => {
@@ -267,7 +305,6 @@
           highlight ? 1.35 : 1.05, null, 0
         );
       });
-      // Timeline bar at bottom-right
       const bx = w - 156, by = h - 22, bw = 140;
       ctx.save();
       ctx.fillStyle = 'rgba(255,255,255,0.14)';
@@ -276,12 +313,10 @@
       ctx.fillRect(bx, by, bw * tRaw, 4);
       ctx.restore();
     } else if (currentMode === 'ablate') {
-      // Base ghost (misaligned dashed)
       PARTS.forEach((p, idx) => {
         const offset = idx === 1 ? 14 : idx === 2 ? -10 : 0;
         drawEdges(ctx, p.edges, angle + 0.16, cx + 12, cy - 4, scale, offset, 'rgba(148, 163, 184, 0.35)', 1.0, [4, 4], 0.06);
       });
-      // SFT aligned geometry
       PARTS.forEach((p, idx) => {
         const isDelta = idx === 1 || idx === 2;
         drawEdges(
@@ -304,62 +339,49 @@
   setMode('mesh');
   requestAnimationFrame(renderViewport);
 
-  // --- 2. Interactive 4-Step Engineering Loop Drawer ---
-  const LOOP_DATA = [
-    {
-      title: '01 · 控变量归因（Serving & Quantization）',
-      pill: 'VERIFIED',
-      pillClass: 'pill-ok',
-      copy: '在 20G 显存预算下用单变量对照把模型收益、工程渲染收益、kernel 效率与缓存污染彻底拆开：同 AWQ 权重下 marlin 比 naive 快 9.3×，并定位固定 seed 下 prefix cache 导致的 11× 基准污染。',
-      href: '#case-01',
-      linkText: '查看菜单翻译与量化案例 ↓',
-    },
-    {
-      title: '02 · 轨迹级回测（Dual-Layer Agent Harness）',
-      pill: 'BASELINE · PPT-RSI',
-      pillClass: 'pill-base',
-      copy: '面对长程多工具 PPT 生成与局部编辑，把每次渲染越界与格式失误变成固定题集的并发 A/B 回归门禁（516 项离线单测 + 195 项字节校验），并搭出 PPT-RSI 三组件实验基线（199 项测试）。',
-      href: '#case-02',
-      linkText: '查看 PPT Harness 案例 ↓',
-    },
-    {
-      title: '03 · 确定性验收（OCCT / WebGL / Playwright）',
-      pill: '5 LIVE EXHIBITS',
-      pillClass: 'pill-ok',
-      copy: '切入 Blender / Three.js / CadQuery / Canvas 视觉代码领域，用 OCCT 几何与运动学检查、无头浏览器零报错渲染审计和 256K 四方盲测，把“看起来不错”变成确定性可复核指标。',
-      href: '#exhibits',
-      linkText: '直接体验 5 套在线展品 ↓',
-    },
-    {
-      title: '04 · 权重级后训练（SFT · Anti-Forgetting · Repair-RL）',
-      pill: 'IN PROGRESS · RL/RFT',
-      pillClass: 'pill-wip',
-      copy: '从外层 Harness 进一步干预模型权重：在 9B 256K 全参 SFT 消融中定位通用 NLL 持平但行为遗忘现象，10% 通用锚点将 20 题回放并行工具调用从 2/20 提升至 5/20、空队列停机 0/3→3/3；Verifier 驱动的 Repair-RL / RFT 持续推进中。',
-      href: '#case-03',
-      linkText: '查看 3D/CAD 后训练案例 ↓',
-    },
-  ];
+  // --- 4. Dark Steel Story Band 5-Step Pipeline ---
+  const stepButtons = [...document.querySelectorAll('.pipeline-step')];
+  const readout = document.getElementById('pipeline-readout');
+  const progressBar = document.getElementById('pipeline-progress-bar');
+  const pipelinePanel = document.querySelector('.pipeline-panel');
 
-  const loopNodes = [...document.querySelectorAll('.loop-node')];
-  const dTitle = document.getElementById('loop-detail-title');
-  const dPill = document.getElementById('loop-detail-pill');
-  const dCopy = document.getElementById('loop-detail-copy');
-  const dLink = document.getElementById('loop-detail-link');
+  if (stepButtons.length) {
+    let activeStep = 0;
+    let stepPaused = false;
 
-  function selectLoop(idx) {
-    const item = LOOP_DATA[idx];
-    if (!item) return;
-    loopNodes.forEach((n, i) => n.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
-    dTitle.textContent = item.title;
-    dPill.textContent = item.pill;
-    dPill.className = 'pill ' + item.pillClass;
-    dCopy.textContent = item.copy;
-    dLink.setAttribute('href', item.href);
-    dLink.textContent = item.linkText;
+    const selectStep = (idx) => {
+      activeStep = idx;
+      stepButtons.forEach((btn, i) => {
+        btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      const current = stepButtons[idx];
+      if (readout && current.dataset.code) {
+        readout.textContent = current.dataset.code;
+      }
+      if (progressBar) {
+        progressBar.style.width = `${((idx + 1) / stepButtons.length) * 100}%`;
+      }
+    };
+
+    stepButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        stepPaused = true;
+        selectStep(idx);
+      });
+    });
+
+    if (pipelinePanel) {
+      pipelinePanel.addEventListener('mouseenter', () => { stepPaused = true; });
+      pipelinePanel.addEventListener('mouseleave', () => { stepPaused = false; });
+    }
+
+    selectStep(0);
+    if (!reducedMotion) {
+      window.setInterval(() => {
+        if (!stepPaused) {
+          selectStep((activeStep + 1) % stepButtons.length);
+        }
+      }, 3600);
+    }
   }
-
-  loopNodes.forEach((node, idx) => {
-    node.addEventListener('click', () => selectLoop(idx));
-  });
-  selectLoop(3);
 })();
