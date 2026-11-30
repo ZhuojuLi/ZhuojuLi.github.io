@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhuoju Li · 多模态 Agent 后训练与视觉代码系统</title>
+  <meta name="description" content="Zhuoju Li 的个人工程主页：多模态 Agent 后训练、3D / 2D / CAD 视觉代码系统、可验证评测与推理优化。">
+  <meta name="theme-color" content="#F5F6F7">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="#top">ZhuojuLi<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#loop">工程闭环</a>
+        <a href="#cases">精选案例</a>
+        <a href="#exhibits">在线展台</a>
+        <a href="#stack">技术栈与仓库</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>AGENT POST-TRAINING · VISUAL CODE SYSTEMS</div>
+          <h1>让 Agent 写出的世界，<br><span class="hl">经得起验收。</span></h1>
+          <p class="hero-sub">我做多模态 Agent 的后训练与视觉代码系统。从 Blender、CadQuery 到 PPT 与端到端多语种推理，生成只是第一步——可回放、可归因、可确定性验证，才算真正交付。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#exhibits">看在线展品 →</a>
+            <a class="btn btn-secondary" href="#cases">技术案例</a>
+            <a class="btn btn-secondary" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">研究笔记 ↗</a>
+          </div>
+          <ul class="hero-tags" aria-label="核心方向">
+            <li>3D / 2D / CAD Agent</li>
+            <li>SFT · Anti-Forgetting · RL</li>
+            <li>Agent Harness &amp; Eval</li>
+            <li>vLLM · Quantization</li>
+          </ul>
+        </div>
+
+        <div class="viewport-card" aria-label="交互式 3D CAD 视口预览">
+          <div class="vp-bar">
+            <span class="vp-label"><strong>VIEWPORT 01</strong> · CAD / AGENT</span>
+            <div class="vp-tabs" role="tablist" aria-label="视口模式切换">
+              <button type="button" class="vp-tab" role="tab" data-mode="mesh" aria-selected="true">MESH</button>
+              <button type="button" class="vp-tab" role="tab" data-mode="verify" aria-selected="false">VERIFY</button>
+              <button type="button" class="vp-tab" role="tab" data-mode="replay" aria-selected="false">REPLAY</button>
+              <button type="button" class="vp-tab" role="tab" data-mode="ablate" aria-selected="false">ABLATE</button>
+            </div>
+          </div>
+          <div class="vp-stage">
+            <canvas id="vp-canvas"></canvas>
+            <div class="vp-hud-tl">ASSEMBLY: FLANGE-GEAR-06<br>UNITS: mm · RIGHT-HANDED</div>
+            <div class="vp-hud-tr"><span class="vp-badge is-orange" id="vp-badge">ISO 35.26° · WIREFRAME</span></div>
+          </div>
+          <div class="vp-foot">
+            <div class="vp-metric">
+              <span class="vp-metric-key" id="vp-metric-key">LIVE EXHIBITS</span>
+              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">5</span> LIVE DEMOS · 42+32 CAD PARTS</span>
+            </div>
+            <div class="vp-note" id="vp-note">Blender bpy / Three.js / CadQuery 纯代码生成交互世界</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Engineering Loop -->
+    <section class="section" id="loop">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">THE ENGINEERING LOOP</p>
+            <h2>从定位系统瓶颈，到真正改变模型权重</h2>
+          </div>
+          <p class="section-desc">贯穿三个项目的同一套方法论：先用控变量与轨迹搞清错在哪一层，再决定修推理系统、加外层门禁，还是直接做权重后训练。</p>
+        </div>
+
+        <div class="loop-box">
+          <div class="loop-track" role="tablist" aria-label="工程演进四步">
+            <button type="button" class="loop-node" role="tab" aria-selected="false">
+              <span class="loop-num"><span>01</span><span>SERVING</span></span>
+              <h3>控变量归因</h3>
+              <p>20G 显存预算内拆解模型、kernel、缓存与渲染收益。</p>
+            </button>
+            <button type="button" class="loop-node" role="tab" aria-selected="false">
+              <span class="loop-num"><span>02</span><span>HARNESS</span></span>
+              <h3>轨迹级回测</h3>
+              <p>固定题集并发 A/B，把每次渲染失败沉淀为自动化门禁。</p>
+            </button>
+            <button type="button" class="loop-node" role="tab" aria-selected="false">
+              <span class="loop-num"><span>03</span><span>VERIFIER</span></span>
+              <h3>确定性验收</h3>
+              <p>OCCT 几何/运动学、无头渲染与 256K 无尘室盲测。</p>
+            </button>
+            <button type="button" class="loop-node" role="tab" aria-selected="true">
+              <span class="loop-num"><span>04</span><span>WEIGHTS</span></span>
+              <h3>权重后训练</h3>
+              <p>长上下文全参 SFT、防遗忘消融与在研 Repair-RL。</p>
+            </button>
+          </div>
+
+          <div class="loop-detail" aria-live="polite">
+            <div class="loop-detail-copy">
+              <div class="loop-detail-head">
+                <strong id="loop-detail-title">04 · 权重级后训练（SFT · Anti-Forgetting · Repair-RL）</strong>
+                <span class="pill pill-wip" id="loop-detail-pill">IN PROGRESS · RL/RFT</span>
+              </div>
+              <p id="loop-detail-copy"></p>
+            </div>
+            <a class="loop-detail-link" id="loop-detail-link" href="#case-03">查看 3D/CAD 后训练案例 ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected Cases -->
+    <section class="section" id="cases">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">SELECTED CASES</p>
+            <h2>三个递进工程案例</h2>
+          </div>
+          <p class="section-desc">从单步视觉推理管线、长程文档 Agent Harness，一路推进到纯代码 3D / CAD 智能体的后训练与行为消融。</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card" id="case-01">
+            <div class="case-top">
+              <span class="case-id">CASE 01 · SERVING</span>
+              <span class="pill pill-ok">VERIFIED</span>
+            </div>
+            <h3>20G 菜单翻译管线与量化推理基准</h3>
+            <p class="case-problem"><strong>问题：</strong>多语种密集菜单 OCR + 7B 翻译 + 像素回填在 20G 显存下易发生 ORT arena 碎片楔死与引擎崩溃，且工程改动与模型升级收益混杂。</p>
+            <p class="case-method"><strong>做法：</strong>单变量对照拆开工程与模型增益，收敛 2560² 输入尺寸并建 OOM 自愈降级链；延伸搭建 Qwen2.5-7B 5×9 量化矩阵，实锤 kernel 与 prefix cache 两处反直觉陷阱。</p>
+            <div class="case-metrics">
+              <div class="metric-item"><strong class="accent">9.3×</strong><span>同 AWQ 权重 marlin vs naive</span></div>
+              <div class="metric-item"><strong>11×</strong><span>固定 seed prefix cache 污染</span></div>
+              <div class="metric-item"><strong>+1.77 / +1.6</strong><span>工程 / 模型单变量拆分</span></div>
+              <div class="metric-item"><strong>90 / 90</strong><span>1G 极限压测无未捕获异常</span></div>
+            </div>
+            <div class="case-foot">
+              <span>端到端工程复盘（私有源码）</span>
+              <span class="mono">STAGE I</span>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-02">
+            <div class="case-top">
+              <span class="case-id">CASE 02 · HARNESS</span>
+              <span class="pill pill-base">BASELINE · PPT-RSI</span>
+            </div>
+            <h3>PPT 生成与局部编辑双层 Harness</h3>
+            <p class="case-problem"><strong>问题：</strong>长程多工具文档 Agent 只看终稿无法定位根因——文字压页脚究竟是模型布局错，还是文本框渲染自增高绕过静态校验？</p>
+            <p class="case-method"><strong>做法：</strong>沉淀内外双层 agent-harness（并发 A/B replay、轨迹 digest、视觉并排图与渲染越界拦截）；搭出三组件 PPT-RSI 实验基线与 PPTD 约束求解研究方案。</p>
+            <div class="case-metrics">
+              <div class="metric-item"><strong class="accent">516 / 516</strong><span>离线单测全绿</span></div>
+              <div class="metric-item"><strong>195 / 195</strong><span>字节级一致性校验</span></div>
+              <div class="metric-item"><strong>199</strong><span>PPT-RSI 三组件基线测试通过</span></div>
+              <div class="metric-item"><strong>S ⊆ U</strong><span>PPTD 授权支持集与约束求解方案</span></div>
+            </div>
+            <div class="case-foot">
+              <span>PPT-RSI 大规模搜索待跑（私有源码）</span>
+              <span class="mono">STAGE II</span>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-03">
+            <div class="case-top">
+              <span class="case-id">CASE 03 · POST-TRAIN</span>
+              <span class="pill pill-wip">RL/RFT · WIP</span>
+            </div>
+            <h3>3D / 2D / CAD 视觉代码 Agent 后训练</h3>
+            <p class="case-problem"><strong>问题：</strong>外层 Harness 与门禁无法提升模型自身的空间规划与复杂纠错上限；而纯专域 SFT 虽不涨通用 NLL，却会悄悄破坏并行工具调用与停机行为。</p>
+            <p class="case-method"><strong>做法：</strong>打通 256K+HCPF 全参 SFT 与 OCCT/WebGL 确定性盲测；9B 消融验证 10% 通用锚点对行为保留的因果作用，并正推进短锚对照与 Verifier 驱动的 Repair-RL / RFT。</p>
+            <div class="case-metrics">
+              <div class="metric-item"><strong class="accent">2/20 → 5/20</strong><span>9B+10% 锚点 20 题并行工具调用</span></div>
+              <div class="metric-item"><strong class="accent">0/3 → 3/3</strong><span>空队列干净停机恢复</span></div>
+              <div class="metric-item"><strong>256K</strong><span>原生窗口四方盲测与 OCCT 验收</span></div>
+              <div class="metric-item"><strong>191 / 42</strong><span>公开研究笔记 / 论文精读</span></div>
+            </div>
+            <div class="case-foot">
+              <span>公开笔记与 5 套在线展台</span>
+              <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">查看仓库 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Interactive Exhibits -->
+    <section class="section" id="exhibits">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">LIVE INTERACTIVE EXHIBITS</p>
+            <h2>5 套可直接在浏览器里玩的实测展品</h2>
+          </div>
+          <p class="section-desc">全部为纯静态离线打包的真实运行产物与交互工具，点击直接进入 3D GLB 旋转、物理仿真与参数实验室。</p>
+        </div>
+
+        <div class="exhibits-top">
+          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/frontier-v3-pilot-20261128/" target="_blank" rel="noopener">
+            <div class="exhibit-media">
+              <img src="./assets/exhibits/frontier-v3.jpg" alt="Frontier v3.0 4-Case 试点互动展台">
+              <span class="demo-chip">LIVE DEMO ↗</span>
+            </div>
+            <div class="exhibit-body">
+              <div class="exhibit-meta"><span>3D / CAD · 2D 交互</span><span>2026-11-28</span></div>
+              <h3>Frontier v3.0 · 4-Case 试点互动展台（2D + CAD）</h3>
+              <p>玛瑙 2.5D 博物馆展厅（可拖台灯调光）、瑞士飞行陀飞轮 RK4 物理实验室、42 实例两速同步器变速箱与 32 实例气动剪叉平台 3D GLB 在线检视。</p>
+              <div class="exhibit-tags"><span>4 Cases</span><span>42+32 CAD 实例</span><span>Canvas / WebGL</span></div>
+            </div>
+          </a>
+
+          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/post-training-params-handbook/" target="_blank" rel="noopener">
+            <div class="exhibit-media is-contain">
+              <img src="./assets/exhibits/handbook.png" alt="大模型后训练参数零基础实战手册">
+              <span class="demo-chip">LIVE LAB ↗</span>
+            </div>
+            <div class="exhibit-body">
+              <div class="exhibit-meta"><span>后训练交互手册</span><span>2026-11-28</span></div>
+              <h3>大模型后训练参数零基础实战手册（2026 H2 核验版）</h3>
+              <p>14 章全景覆盖显存手算、LoRA/QLoRA、SFT、5D 并行与 RL 参数精解，内置显存计算器、LoRA 矩阵实验室、5D 气泡计算器与训练曲线问诊台。</p>
+              <div class="exhibit-tags"><span>14 章全景</span><span>4 个互动实验室</span><span>离线单文件</span></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="exhibits-bottom">
+          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/realhard6-256k-20261127/" target="_blank" rel="noopener">
+            <div class="exhibit-media is-dark">
+              <img src="./assets/exhibits/realhard6.jpg" alt="BenchCAD 2.1 × 3DCodeFactory 四方盲测">
+              <span class="demo-chip">LIVE DEMO ↗</span>
+            </div>
+            <div class="exhibit-body">
+              <div class="exhibit-meta"><span>3D / CAD · 评测</span><span>2026-11-27</span></div>
+              <h3>BenchCAD 2.1 × 百万 Token 真题四方盲测</h3>
+              <p>3 道无公式工业总装真题 + 3 道 Three.js / Blender 百万 Token 场景，256K 原生窗口四方同台定量对比与 3D 检视。</p>
+              <div class="exhibit-tags"><span>6 道高难真题</span><span>256K 窗口</span></div>
+            </div>
+          </a>
+
+          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/hell6-benchcad-20261127/" target="_blank" rel="noopener">
+            <div class="exhibit-media is-contain">
+              <img src="./assets/exhibits/hell6-cad.jpg" alt="6 道 BenchCAD 地狱级 3D CAD 挑战">
+              <span class="demo-chip">LIVE DEMO ↗</span>
+            </div>
+            <div class="exhibit-body">
+              <div class="exhibit-meta"><span>3D / CAD</span><span>2026-11-27</span></div>
+              <h3>6 道 BenchCAD 地狱级 CAD 与 OCCT 验收看板</h3>
+              <p>变螺距弹簧、渐开线螺旋锥齿轮副、离心泵蜗壳、32 零件剪叉升降台等 3D GLB、剖面特写与确定性几何运动学验收。</p>
+              <div class="exhibit-tags"><span>OCCT 验收</span><span>32 零件总装</span></div>
+            </div>
+          </a>
+
+          <a class="exhibit-card" href="https://zhuojuli.github.io/3d-animation-research-notes/xhs-v2-cases-20261127/" target="_blank" rel="noopener">
+            <div class="exhibit-media">
+              <img src="./assets/exhibits/xhs-v2.jpg" alt="2D / CAD 高难双轨 Cases 同题对比台">
+              <span class="demo-chip">LIVE DEMO ↗</span>
+            </div>
+            <div class="exhibit-body">
+              <div class="exhibit-meta"><span>2D 交互 · CAD</span><span>2026-11-27</span></div>
+              <h3>2D / CAD 高难双轨同题对比台</h3>
+              <p>聚焦高难光学、机械与运动学 2D 交互工作台（如四冲程 DOHC 发动机相图）与多零件参数化 CAD 装配对照。</p>
+              <div class="exhibit-tags"><span>光学 · 机械</span><span>同题对照</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Public Repos & Capabilities -->
+    <section class="section" id="stack">
+      <div class="shell stack-grid">
+        <div class="panel">
+          <h3>公开仓库</h3>
+          <div class="repo-cards">
+            <a class="repo-row" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">
+              <div class="repo-row-top">
+                <span class="repo-row-name">ZhuojuLi/3d-animation-research-notes</span>
+                <span class="pill pill-ok">MAIN REPO ↗</span>
+              </div>
+              <p>3D / 2D / CAD 视觉代码 Agent 与长上下文后训练的论文精读、数据配方、消融复盘，以及 5 套在线交互展台源仓库。</p>
+              <div class="repo-row-meta">191 份文档 · 42 篇论文精读 · GitHub Pages</div>
+            </a>
+
+            <a class="repo-row" href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">
+              <div class="repo-row-top">
+                <span class="repo-row-name">ZhuojuLi/phanthymotus</span>
+                <span class="pill pill-base">EMBODIED FORK ↗</span>
+              </div>
+              <p>具身智能端侧开放词表视觉检测可复现评测基准（vop220）与端侧低延迟语音交互扩展分支。</p>
+              <div class="repo-row-meta">Python · Open-Vocab Detection · Edge TTS · Apache-2.0</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>核心能力栈</h3>
+          <div class="stack-groups">
+            <div>
+              <div class="stack-group-label">AGENT POST-TRAINING &amp; DATA</div>
+              <div class="tag-cloud">
+                <span>PyTorch</span><span>Megatron</span><span>ms-swift</span><span>Full SFT / LoRA</span><span>Static YaRN 256K</span><span>Repair-RL / RFT</span>
+              </div>
+            </div>
+            <div>
+              <div class="stack-group-label">VISUAL CODE &amp; DETERMINISTIC VERIFIERS</div>
+              <div class="tag-cloud">
+                <span>Blender bpy</span><span>Three.js</span><span>CadQuery / OCCT</span><span>Canvas 2D</span><span>Playwright</span><span>Agent Harness</span>
+              </div>
+            </div>
+            <div>
+              <div class="stack-group-label">INFERENCE &amp; QUANTIZATION</div>
+              <div class="tag-cloud">
+                <span>vLLM</span><span>AutoRound / AWQ / GPTQ</span><span>Marlin Kernel</span><span>KV / Prefix Cache</span><span>ONNX Runtime</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>ZhuojuLi · Static · No tracking · Built by hand</span>
+      <div class="footer-links">
+        <a href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://zhuojuli.github.io/3d-animation-research-notes/" target="_blank" rel="noopener">全部展台归档 ↗</a>
+        <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">研究笔记 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
