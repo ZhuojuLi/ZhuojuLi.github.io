@@ -54,8 +54,8 @@
   const MODES = {
     mesh: {
       key: 'SCALING ROUTE',
-      val: '<span class="num-accent">27B → 120B+</span> · 5 LIVE DEMOS',
-      note: 'Blender bpy / Three.js / CadQuery 纯代码生成交互世界',
+      val: '<span class="num-accent">27B → 120B+</span> · TARGET QWEN-MAX',
+      note: '3D / 2D / CAD 视觉代码 Agent 长程轨迹蒸馏与确定性几何验收',
       badge: 'ISO 35.26° · WIREFRAME',
       orange: true,
     },
@@ -383,5 +383,51 @@
         }
       }, 3600);
     }
+  }
+
+  // --- 5. PPTD Proof View Tabs ---
+  const proofTabs = [...document.querySelectorAll('[data-proof-view]')];
+  const proofPanels = [...document.querySelectorAll('[data-proof-panel]')];
+  proofTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.proofView;
+      proofTabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.proofView === target ? 'true' : 'false'));
+      proofPanels.forEach((p) => {
+        const active = p.dataset.proofPanel === target;
+        p.hidden = !active;
+        p.classList.toggle('is-active', active);
+      });
+    });
+  });
+
+  // --- 6. Click-to-Zoom Lightbox ---
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const zoomTriggers = [...document.querySelectorAll('[data-zoom-src]')];
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    };
+    zoomTriggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lightboxImg.src = btn.dataset.zoomSrc;
+        lightboxImg.alt = btn.dataset.zoomCaption || '';
+        lightboxCaption.textContent = btn.dataset.zoomCaption || '';
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
   }
 })();

@@ -24,7 +24,7 @@
       <nav class="nav-links" id="site-nav" aria-label="主导航" data-nav>
         <a href="#thesis">方法论</a>
         <a href="#cases">精选案例</a>
-        <a href="#exhibits">在线展品</a>
+        <a href="#proof">PPTD 对比</a>
         <a href="#experience">经历与背景</a>
         <a href="#capabilities">核心能力</a>
         <a class="nav-cta" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
@@ -39,10 +39,10 @@
         <div class="hero-copy reveal is-visible">
           <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>4PARADIGM TECH LEAD · 3D &amp; VISUAL CODE POST-TRAINING</p>
           <h1 id="hero-title">从失败轨迹定义训练，<br><span class="hl">用执行结果验收。</span></h1>
-          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码方向 Agent 后训练全链路：个人贯通任务搜索、难度分层、数据清洗合成、确定性评测与多卡训练，先在 27B 验收 DeepSeek 蒸馏配方以挑战 Qwen-Max，过关后等比例扩至 120B+。主导的 PPTD 文档 Agent 对豆包盲评 17/20 不败，对 Kimi 13/20 不败。</p>
+          <p class="hero-sub">第四范式 Tech Lead，负责 3D / 视觉代码方向 Agent 后训练全链路：个人贯通任务搜索、难度分层、数据清洗合成、确定性评测与多卡训练，先在 27B 验收 DeepSeek 蒸馏配方以挑战 Qwen-Max，过关后等比例扩至 120B+。主导的文档 Agent 引入 PPTD 元素级中间表示与渲染越界门禁，实现零静默改写的受控编辑与高质量整稿交付。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#cases">看四个工程现场<span aria-hidden="true">↓</span></a>
-            <a class="btn btn-secondary" href="#exhibits">交互式在线展品</a>
+            <a class="btn btn-secondary" href="#proof">PPTD 实测对比</a>
             <a class="btn btn-secondary" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
           <ul class="hero-tags" aria-label="核心技术方向">
@@ -71,15 +71,15 @@
           <div class="vp-foot">
             <div class="vp-metric">
               <span class="vp-metric-key" id="vp-metric-key">SCALING ROUTE</span>
-              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">27B → 120B+</span> · 5 LIVE DEMOS</span>
+              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">27B → 120B+</span> · TARGET QWEN-MAX</span>
             </div>
-            <div class="vp-note" id="vp-note">Blender bpy / Three.js / CadQuery 纯代码生成交互世界</div>
+            <div class="vp-note" id="vp-note">3D / 2D / CAD 视觉代码 Agent 长程轨迹蒸馏与确定性几何验收</div>
           </div>
         </div>
       </div>
 
       <div class="shell hero-footnote" aria-hidden="true">
-        <span>01 / PORTFOLIO · 4PARADIGM · PITT M.S. · XMU B.S.</span>
+        <span>01 / PORTFOLIO · 4PARADIGM · PITT M.S. (2023–2025) · XMU B.S.</span>
         <span>SCROLL TO INSPECT ↓</span>
       </div>
     </section>
@@ -131,7 +131,7 @@
             <li>
               <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="4" data-code="STEP 05 / 05 · 27B → 120B+ GATE">
                 <span class="step-num">05</span>
-                <span class="step-body"><strong>决定扩容</strong><small>以 300 题综合盲测与行为验收决定 120B+ 规模投入</small></span>
+                <span class="step-body"><strong>决定扩容</strong><small>以 300 题综合评测与行为验收决定 120B+ 规模投入</small></span>
               </button>
             </li>
           </ol>
@@ -147,7 +147,7 @@
         <div class="section-head reveal">
           <div>
             <p class="kicker">SELECTED CASES</p>
-            <h2 id="cases-title">从模型权重到可交互成果，<br>四个现场。</h2>
+            <h2 id="cases-title">从模型权重到受控交付，<br>四个现场。</h2>
           </div>
           <p class="section-desc">先看 3D 视觉代码后训练与 PPTD 文档 Agent 两项主线，再看支撑训练决策的确定性验证体系，以及显存受限时的量化部署取舍。</p>
         </div>
@@ -199,20 +199,20 @@
               <h3>移动一段文字，<br>不必重写整页</h3>
               <p class="poster-summary">跳过纯提示词与脆弱的 SVG 路线，引入 PPTD 元素级中间表示：模型决定改哪个元素，渲染门禁检查改完有没有越界。</p>
               <ul class="poster-highlights" aria-label="核心数据">
-                <li class="is-accent">盲评豆包 17/20 不败</li>
-                <li class="is-accent">盲评 Kimi 13/20 不败</li>
-                <li>658 项离线单测全绿</li>
+                <li class="is-accent">PPTD 元素级中间表示</li>
+                <li class="is-accent">658 项离线单测全绿</li>
+                <li>双层 Harness + 渲染门禁</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
             </summary>
             <div class="poster-detail">
               <div class="detail-row">
                 <span class="detail-label">问题判断</span>
-                <p>把一段话移到另一页，本质是操作可寻址元素，而不是让模型重读并复写整页正文——复写既低效，又有概率引发内容静默篡改与版式偏移。系统调研多条路线后，我把核心选型落在中间表示上，而非堆叠提示词。</p>
+                <p>把一段话移到另一页或做局部改写，本质是操作可寻址元素，而不是让模型重读并复写整页正文——复写既低效，又有概率引发内容静默篡改与版式偏移。系统调研多条技术路线后，核心选型落在可寻址的中间表示上，而非堆叠提示词。</p>
               </div>
               <div class="detail-row">
                 <span class="detail-label">架构与产出</span>
-                <p>引入 PPTD 结构化中间表示，将局部编辑精确约束为元素级操作；搭建双层 Agent Harness，以固定题集并发 A/B 回放定位决策偏差，在渲染端硬拦截文字越界；用 500 + 158 项离线单测守住操作语义，并以三组件 PPT-RSI 基线量化每次改动收益。</p>
+                <p>引入 PPTD 结构化中间表示，将局部编辑精确约束为元素级操作并登记授权改写；搭建双层 Agent Harness，以固定题集并发 A/B 回放定位决策偏差，在渲染端硬拦截文字越界；用 500 + 158 项离线单测守住操作语义，并以三组件 PPT-RSI 基线量化迭代收益。</p>
               </div>
               <ul class="tech-chips">
                 <li>PPTD IR</li>
@@ -220,7 +220,10 @@
                 <li>Visual Gate</li>
                 <li>PPT-RSI</li>
               </ul>
-              <a class="poster-link" href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">查看开源仓库 ↗</a>
+              <div class="poster-actions">
+                <a class="poster-link" href="#proof">查看实测对比图 ↓</a>
+                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">开源仓库 ↗</a>
+              </div>
             </div>
           </details>
 
@@ -236,18 +239,18 @@
               <ul class="poster-highlights" aria-label="核心数据">
                 <li>BenchCAD 2.1 · OCCT</li>
                 <li>256K 四方盲测</li>
-                <li>5 套在线交互展台</li>
+                <li>vop220 端侧检测基准</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
             </summary>
             <div class="poster-detail">
               <div class="detail-row">
                 <span class="detail-label">问题判断</span>
-                <p>单张截图只能说明某个视角下的外观，不能证明机构满足配合间隙与运动约束。把可计算的几何正确性与需要比较的视觉质量拆开，模型选型才不会被一张好看的渲染图左右。</p>
+                <p>单张截图只能说明某个视角下的外观，不能证明机构满足配合间隙与运动约束。把可计算的几何正确性与需要主观比较的视觉质量拆开，模型选型才不会被一张好看的渲染图左右。</p>
               </div>
               <div class="detail-row">
                 <span class="detail-label">架构与产出</span>
-                <p>以 OCCT 核验 3D 几何干涉与运动学，以无头浏览器零报错审计可见产物；在 realhard6、hell6 与 Frontier v3.0 上组织隔离的四方盲测，并将结果打包为离线交互展台公开检视。另以 vop220 固定端侧开放词表检测的复现基准。</p>
+                <p>以 OCCT 核验 3D 几何干涉与运动学，以无头浏览器零报错审计可见产物；在 realhard6、hell6 与 Frontier v3.0 上组织隔离的四方盲测，并将评测脚本与消融复盘归档公开。另以 vop220 固定端侧开放词表检测的复现基准。</p>
               </div>
               <ul class="tech-chips">
                 <li>OCCT</li>
@@ -255,7 +258,10 @@
                 <li>Blind Eval</li>
                 <li>vop220</li>
               </ul>
-              <a class="poster-link" href="https://zhuojuli.github.io/3d-animation-research-notes/" target="_blank" rel="noopener">进入在线展台 ↗</a>
+              <div class="poster-actions">
+                <a class="poster-link" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">评测与复盘仓库 ↗</a>
+                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">vop220 基准 ↗</a>
+              </div>
             </div>
           </details>
 
@@ -297,84 +303,123 @@
       </div>
     </section>
 
-    <!-- Band 4: Live Interactive Exhibits -->
-    <section class="section section-alt" id="exhibits" aria-labelledby="exhibits-title">
+    <!-- Band 4: Real PPTD Visual Proof (Replacing weak exhibits) -->
+    <section class="section section-alt" id="proof" aria-labelledby="proof-title">
       <div class="shell">
         <div class="section-head reveal">
           <div>
-            <p class="kicker">LIVE INTERACTIVE EXHIBITS</p>
-            <h2 id="exhibits-title">5 套可在浏览器直接验的<br>实测展品。</h2>
+            <p class="kicker">VISUAL PROOF · PPTD AGENT</p>
+            <h2 id="proof-title">不靠小样本胜率背书，<br>直接看实测对比图。</h2>
           </div>
-          <p class="section-desc">全部为纯静态离线打包的真实运行产物与交互工具，点击直接进入 3D GLB 旋转、物理仿真与后训练参数实验室。</p>
+          <p class="section-desc">以下均为项目实跑渲染产物，涵盖「同题 10 页整稿横向对照」与「PPTD 元素级局部编辑前/后保真验证」。点击任意图可放大检视细节。</p>
         </div>
 
-        <div class="exhibits-top">
-          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/frontier-v3-pilot-20261128/" target="_blank" rel="noopener">
-            <div class="exhibit-media">
-              <img src="./assets/exhibits/frontier-v3.jpg" alt="Frontier v3.0 4-Case 试点互动展台" loading="lazy">
-              <span class="demo-chip">LIVE DEMO ↗</span>
+        <!-- Proof 1: Full-Deck Side-by-Side Comparison -->
+        <article class="proof-stage reveal">
+          <div class="proof-stage-bar">
+            <div class="proof-stage-meta">
+              <span class="proof-num">PROOF 01</span>
+              <h3>同题整稿对比：10 页区域经营汇报（相同输入与页数约束）</h3>
             </div>
-            <div class="exhibit-body">
-              <div class="exhibit-meta"><span>3D / CAD · 2D 交互</span><span>2026-11-28</span></div>
-              <h3>Frontier v3.0 · 4-Case 试点互动展台（2D + CAD）</h3>
-              <p>玛瑙 2.5D 博物馆展厅（可拖台灯调光）、瑞士飞行陀飞轮 RK4 物理实验室、42 实例两速同步器变速箱与 32 实例气动剪叉平台 3D GLB 在线检视。</p>
-              <div class="exhibit-tags"><span>4 Cases</span><span>42+32 CAD 实例</span><span>Canvas / WebGL</span></div>
+            <div class="proof-tabs" role="tablist" aria-label="整稿对比视图切换">
+              <button type="button" class="proof-tab" role="tab" aria-selected="true" data-proof-view="compare">10 页并排对照</button>
+              <button type="button" class="proof-tab" role="tab" aria-selected="false" data-proof-view="closeup">PPTD 4 页高清细节</button>
             </div>
-          </a>
+          </div>
 
-          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/post-training-params-handbook/" target="_blank" rel="noopener">
-            <div class="exhibit-media is-contain">
-              <img src="./assets/exhibits/handbook.png" alt="大模型后训练参数零基础实战手册" loading="lazy">
-              <span class="demo-chip">LIVE LAB ↗</span>
-            </div>
-            <div class="exhibit-body">
-              <div class="exhibit-meta"><span>后训练交互手册</span><span>2026-11-28</span></div>
-              <h3>大模型后训练参数零基础实战手册（2026 H2 核验版）</h3>
-              <p>14 章全景覆盖显存手算、LoRA/QLoRA、SFT、5D 并行与 RL 参数精解，内置显存计算器、LoRA 矩阵实验室、5D 气泡计算器与训练曲线问诊台。</p>
-              <div class="exhibit-tags"><span>14 章全景</span><span>4 个互动实验室</span><span>离线单文件</span></div>
-            </div>
-          </a>
-        </div>
+          <div class="proof-panel is-active" data-proof-panel="compare">
+            <div class="compare-grid">
+              <figure class="compare-pane">
+                <div class="compare-head">
+                  <span class="compare-tag">BASELINE · 同题对照组</span>
+                  <span class="compare-sub">Kimi 同题产物（10 页）</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/kimi-k04-10p.jpg" data-zoom-caption="同题对照（左）：Kimi 10 页经营汇报原件">
+                  <img src="./assets/pptd/kimi-k04-10p.jpg" alt="Kimi 同题生成的 10 页区域经营汇报总览" loading="lazy">
+                  <span class="zoom-hint">点击放大 ↗</span>
+                </button>
+              </figure>
 
-        <div class="exhibits-bottom">
-          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/realhard6-256k-20261127/" target="_blank" rel="noopener">
-            <div class="exhibit-media is-dark">
-              <img src="./assets/exhibits/realhard6.jpg" alt="BenchCAD 2.1 × 3DCodeFactory 四方盲测" loading="lazy">
-              <span class="demo-chip">LIVE DEMO ↗</span>
+              <figure class="compare-pane is-ours">
+                <div class="compare-head">
+                  <span class="compare-tag is-accent">OURS · PPTD AGENT</span>
+                  <span class="compare-sub">PPTD 整稿交付（10 页 · 渲染门禁通过）</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/pptd-k04-10p.jpg" data-zoom-caption="同题对照（右）：PPTD Agent 10 页整稿交付">
+                  <img src="./assets/pptd/pptd-k04-10p.jpg" alt="PPTD Agent 同题生成的 10 页区域经营汇报总览" loading="lazy">
+                  <span class="zoom-hint">点击放大 ↗</span>
+                </button>
+              </figure>
             </div>
-            <div class="exhibit-body">
-              <div class="exhibit-meta"><span>3D / CAD · 评测</span><span>2026-11-27</span></div>
-              <h3>BenchCAD 2.1 × 百万 Token 真题四方盲测</h3>
-              <p>3 道无公式工业总装真题 + 3 道 Three.js / Blender 百万 Token 场景，256K 原生窗口四方同台定量对比与 3D 检视。</p>
-              <div class="exhibit-tags"><span>6 道高难真题</span><span>256K 窗口</span></div>
-            </div>
-          </a>
+          </div>
 
-          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/hell6-benchcad-20261127/" target="_blank" rel="noopener">
-            <div class="exhibit-media is-contain">
-              <img src="./assets/exhibits/hell6-cad.jpg" alt="6 道 BenchCAD 地狱级 3D CAD 挑战" loading="lazy">
-              <span class="demo-chip">LIVE DEMO ↗</span>
-            </div>
-            <div class="exhibit-body">
-              <div class="exhibit-meta"><span>3D / CAD</span><span>2026-11-27</span></div>
-              <h3>6 道 BenchCAD 地狱级 CAD 与 OCCT 验收看板</h3>
-              <p>变螺距弹簧、渐开线螺旋锥齿轮副、离心泵蜗壳、32 零件剪叉升降台等 3D GLB、剖面特写与确定性几何运动学验收。</p>
-              <div class="exhibit-tags"><span>OCCT 验收</span><span>32 零件总装</span></div>
-            </div>
-          </a>
+          <div class="proof-panel" data-proof-panel="closeup" hidden>
+            <figure class="compare-pane is-ours">
+              <div class="compare-head">
+                <span class="compare-tag is-accent">OURS · 4-SLIDE CLOSEUP</span>
+                <span class="compare-sub">P1 深色封面 · P2 目录骨架 · P4 图表+表格 · P10 收尾页</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/pptd-k04-closeup.jpg" data-zoom-caption="PPTD Agent 4 页高清放大：P1 封面 / P2 目录 / P4 图表 / P10 收尾">
+                <img src="./assets/pptd/pptd-k04-closeup.jpg" alt="PPTD Agent 生成的 4 页高清细节展示" loading="lazy">
+                <span class="zoom-hint">点击放大 ↗</span>
+              </button>
+            </figure>
+          </div>
 
-          <a class="exhibit-card reveal" href="https://zhuojuli.github.io/3d-animation-research-notes/xhs-v2-cases-20261127/" target="_blank" rel="noopener">
-            <div class="exhibit-media">
-              <img src="./assets/exhibits/xhs-v2.jpg" alt="2D / CAD 高难双轨 Cases 同题对比台" loading="lazy">
-              <span class="demo-chip">LIVE DEMO ↗</span>
+          <p class="proof-caption">
+            <strong>对比看点：</strong>在相同原始材料与 10 页上限下，PPTD 方案通过显式版式约束与渲染端越界门禁，保持首尾深色压场、正文浅底高对比、图表与数据卡清晰分区，且避免整页文字堆砌或溢框。
+          </p>
+        </article>
+
+        <!-- Proof 2 & 3: Element-Level Local Editing Before / After -->
+        <div class="local-edit-grid">
+          <article class="proof-card reveal">
+            <div class="proof-card-head">
+              <span class="proof-num">PROOF 02 · 定点修改</span>
+              <h3>局部改标题：其余 11 页与同页元素零改动</h3>
             </div>
-            <div class="exhibit-body">
-              <div class="exhibit-meta"><span>2D 交互 · CAD</span><span>2026-11-27</span></div>
-              <h3>2D / CAD 高难双轨同题对比台</h3>
-              <p>聚焦高难光学、机械与运动学 2D 交互工作台（如四冲程 DOHC 发动机相图）与多零件参数化 CAD 装配对照。</p>
-              <div class="exhibit-tags"><span>光学 · 机械</span><span>同题对照</span></div>
+            <div class="ba-pair">
+              <figure class="ba-item">
+                <figcaption>BEFORE · 原稿第 3 页</figcaption>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-title-before.jpg" data-zoom-caption="局部改标题（修改前）：原稿第 3 页">
+                  <img src="./assets/pptd/edit-title-before.jpg" alt="PPTD 局部改标题前的原稿第 3 页" loading="lazy">
+                  <span class="zoom-hint">放大</span>
+                </button>
+              </figure>
+              <figure class="ba-item is-after">
+                <figcaption>AFTER · PPTD 定点修改后</figcaption>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-title-after.jpg" data-zoom-caption="局部改标题（修改后）：仅标题节点更新，同页其余元素与另 11 页零改动">
+                  <img src="./assets/pptd/edit-title-after.jpg" alt="PPTD 局部改标题后的第 3 页交付效果" loading="lazy">
+                  <span class="zoom-hint">放大</span>
+                </button>
+              </figure>
             </div>
-          </a>
+            <p class="proof-caption">只寻址改写单个标题节点（<code>110 单目标由四个时段共同承担</code> → <code>社区客群与选址逻辑</code>），其余正文、时间轴、页脚与另 11 页保持 100% 像素级保真，避免将整页回喂模型导致静默篡改。</p>
+          </article>
+
+          <article class="proof-card reveal">
+            <div class="proof-card-head">
+              <span class="proof-num">PROOF 03 · 保真压缩</span>
+              <h3>长句定向改短：沿用原版式与全部结构</h3>
+            </div>
+            <div class="ba-pair">
+              <figure class="ba-item">
+                <figcaption>BEFORE · 原稿长段正文</figcaption>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-shorten-before.jpg" data-zoom-caption="长句定向压缩（修改前）：原稿长段正文">
+                  <img src="./assets/pptd/edit-shorten-before.jpg" alt="PPTD 长句压缩前的原稿第 3 页" loading="lazy">
+                  <span class="zoom-hint">放大</span>
+                </button>
+              </figure>
+              <figure class="ba-item is-after">
+                <figcaption>AFTER · PPTD 元素级改短</figcaption>
+                <button type="button" class="zoom-trigger" data-zoom-src="./assets/pptd/edit-shorten-after.jpg" data-zoom-caption="长句定向压缩（修改后）：仅压缩目标正文原子，卡片骨架与底栏零偏移">
+                  <img src="./assets/pptd/edit-shorten-after.jpg" alt="PPTD 长句压缩后的第 3 页交付效果" loading="lazy">
+                  <span class="zoom-hint">放大</span>
+                </button>
+              </figure>
+            </div>
+            <p class="proof-caption">仅对目标卡片内的正文原子执行要点化压缩并登记授权改写；大标题、双栏卡片边框、图标与底部引言栏完全沿用原稿几何位置，无需整页重绘。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -409,7 +454,7 @@
               <li><strong>定义任务</strong><span>把 3D / 2D / CAD 视觉与几何需求拆成可执行、可验收的长程任务</span></li>
               <li><strong>主导造数</strong><span>贯通任务搜索、难度梯度划分、DeepSeek 轨迹蒸馏与清洗合成</span></li>
               <li><strong>训练决策</strong><span>用多卡全参消融区分专项增益与通用工具调用 / 停机退化</span></li>
-              <li><strong>交付证据</strong><span>以固定题集、在线交互展品和公开研究笔记呈现能力边界</span></li>
+              <li><strong>交付证据</strong><span>以固定题集、确定性几何校验和公开消融笔记呈现能力边界</span></li>
             </ul>
           </div>
         </article>
@@ -418,18 +463,18 @@
           <div class="edu-intro">
             <p class="kicker">EDUCATION</p>
             <h3>研究方法与工程落地并重</h3>
-            <p>本科毕业于厦门大学，硕士毕业于匹兹堡大学；持续把系统化的研究判断落在可复现的模型实验与工程交付上。</p>
+            <p>本科毕业于厦门大学，2023—2025 年于匹兹堡大学完成硕士学位；持续把系统化的研究判断落在可复现的模型实验与工程交付上。</p>
           </div>
           <div class="edu-cards">
             <article class="edu-card">
-              <span class="edu-degree">GRADUATE · M.S.</span>
+              <span class="edu-degree">2023 — 2025 · 硕士（M.S.）</span>
               <h4>匹兹堡大学</h4>
-              <p>University of Pittsburgh · 硕士</p>
+              <p>University of Pittsburgh</p>
             </article>
             <article class="edu-card">
-              <span class="edu-degree">UNDERGRADUATE · B.S.</span>
+              <span class="edu-degree">本科（B.S.）</span>
               <h4>厦门大学</h4>
-              <p>Xiamen University · 本科</p>
+              <p>Xiamen University</p>
             </article>
           </div>
         </div>
@@ -499,12 +544,12 @@
     <section class="closing-band" id="explore" aria-labelledby="closing-title">
       <div class="shell closing-grid">
         <div class="reveal">
-          <p class="kicker">INSPECT THE WORK</p>
-          <h2 id="closing-title">先动手验一个结果，<br>再回看技术选择。</h2>
+          <p class="kicker">INSPECT THE CODE</p>
+          <h2 id="closing-title">先看代码与对照，<br>再判断工程成色。</h2>
         </div>
 
         <div class="closing-body reveal">
-          <p>打开浏览器，直接操作 3D、2D 与 CAD 展品；再到 GitHub 查看训练笔记、评测基线、PPTD Harness 与量化源码，沿着一个结果追到它背后的工程决策。</p>
+          <p>所有核心方法均对应可查证的公开仓库：后训练消融与论文复盘、PPTD 结构化编辑与双层 Harness 源码、端侧检测基准，以及 5×9 量化推理矩阵脚本。</p>
           <div class="closing-links">
             <a href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">
               <span>GITHUB PROFILE</span>
@@ -513,21 +558,21 @@
               <i aria-hidden="true">↗</i>
             </a>
             <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">
-              <span>POST-TRAINING &amp; EXHIBITS</span>
+              <span>POST-TRAINING NOTES</span>
               <strong>3d-animation-research-notes</strong>
-              <small>191 份研究笔记 · 5 套在线展台</small>
+              <small>191 份研究与消融笔记 · 42 篇精读</small>
               <i aria-hidden="true">↗</i>
             </a>
             <a href="https://github.com/ZhuojuLi/ppt-agent-harness" target="_blank" rel="noopener">
               <span>PPTD AGENT HARNESS</span>
               <strong>ppt-agent-harness</strong>
-              <small>豆包 17/20 · Kimi 13/20 · 658 单测</small>
+              <small>PPTD IR · 双层 Harness · 658 单测</small>
               <i aria-hidden="true">↗</i>
             </a>
             <a href="https://github.com/ZhuojuLi/menu-serving" target="_blank" rel="noopener">
               <span>QUANTIZATION &amp; SERVING</span>
               <strong>menu-serving</strong>
-              <small>5×9 量化矩阵 · 20G 自愈服务</small>
+              <small>5×9 量化矩阵 · 20G OOM 自愈</small>
               <i aria-hidden="true">↗</i>
             </a>
           </div>
@@ -541,11 +586,24 @@
       <span>© 2026 ZhuojuLi · Static · Zero tracking · Built by hand</span>
       <div class="footer-links">
         <a href="https://github.com/ZhuojuLi/phanthymotus" target="_blank" rel="noopener">phanthymotus ↗</a>
-        <a href="https://zhuojuli.github.io/3d-animation-research-notes/" target="_blank" rel="noopener">全部展台归档 ↗</a>
+        <a href="#proof">PPTD 对比 ↑</a>
         <a href="#top">返回顶部 ↑</a>
       </div>
     </div>
   </footer>
+
+  <!-- Click-to-zoom Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="对比图放大检视">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭放大视图">关闭 ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js" defer></script>
 </body>
