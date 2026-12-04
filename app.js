@@ -22,6 +22,17 @@
     });
   }
 
+  const openCase = (hash) => {
+    if (!/^#case-\d+$/.test(hash)) return;
+    const details = document.querySelector(hash);
+    if (details instanceof HTMLDetailsElement) details.open = true;
+  };
+  document.querySelectorAll('a[href^="#case-"]').forEach((link) => {
+    link.addEventListener('click', () => openCase(link.getAttribute('href')));
+  });
+  window.addEventListener('hashchange', () => openCase(window.location.hash));
+  openCase(window.location.hash);
+
   // --- 2. Scroll Reveal (with fail-safe) ---
   const reveals = [...document.querySelectorAll('.reveal')];
   if (reducedMotion || !('IntersectionObserver' in window)) {
@@ -53,9 +64,9 @@
 
   const MODES = {
     mesh: {
-      key: 'SCALING ROUTE',
-      val: '<span class="num-accent">27B → 120B+</span> · TARGET QWEN-MAX',
-      note: '3D / 2D / CAD 视觉代码 Agent 长程轨迹蒸馏与确定性几何验收',
+      key: 'TRAINING ROUTE',
+      val: '<span class="num-accent">256K + HCPF-Lite</span> · FULL SFT',
+      note: 'Blender / Three.js / 2D / CAD · 长程轨迹与确定性验证',
       badge: 'ISO 35.26° · WIREFRAME',
       orange: true,
     },
@@ -400,6 +411,12 @@
         panel.classList.remove('is-active');
         if (active) requestAnimationFrame(() => panel.classList.add('is-active'));
       });
+    });
+  });
+  document.querySelectorAll('[data-evidence-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const tab = document.querySelector(`[data-evidence-target="${link.dataset.evidenceLink}"]`);
+      if (tab) tab.click();
     });
   });
 

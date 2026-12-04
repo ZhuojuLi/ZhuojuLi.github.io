@@ -3,31 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZhuojuLi · 第四范式 Tech Lead｜3D 与视觉代码 Agent 后训练</title>
-  <meta name="description" content="ZhuojuLi 的个人工程主页：第四范式 Tech Lead，负责 3D / 视觉代码 Agent 后训练全链路、PPTD 结构化文档 Agent 与确定性多模态评测。">
+  <title>3D Agent 自动化后训练与 RSI · Zhuoju Li</title>
+  <meta name="description" content="Zhuoju Li 的项目主页：面向 RSI 的 3D Agent 自动化后训练闭环，覆盖数据门禁、受控训练、执行验证、失败归因，以及 PPTD 结构化文档 Agent。">
   <meta name="theme-color" content="#131C26">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261201">
+  <link rel="stylesheet" href="./styles.css?v=20261204-3">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
 
   <header class="site-header" data-header>
     <div class="shell nav-row">
-      <a class="brand" href="#top" aria-label="返回首页">ZhuojuLi<span class="brand-dot" aria-hidden="true"></span></a>
+      <a class="brand" href="#top" aria-label="返回首页">Zhuoju Li<span class="brand-dot" aria-hidden="true"></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
         <span class="sr-only">打开导航</span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
       </button>
       <nav class="nav-links" id="site-nav" aria-label="主导航" data-nav>
-        <a href="#thesis">方法论</a>
+        <a href="#thesis">自动化闭环</a>
         <a href="#cases">代表项目</a>
-        <a href="#proof">PPTD 效果</a>
-        <a href="#evidence">实验证据</a>
-        <a href="#experience">经历与背景</a>
-        <a href="#capabilities">核心能力</a>
+        <a href="#proof">PPTD 案例</a>
+        <a href="#experience">关于我</a>
         <a class="nav-cta" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -38,19 +36,19 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy reveal is-visible">
-          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>4PARADIGM TECH LEAD · 3D &amp; VISUAL CODE POST-TRAINING</p>
-          <h1 id="hero-title">我训练能写 3D / CAD 代码的 AI，<br><span class="hl">交付能运行的产物。</span></h1>
-          <p class="hero-sub">第四范式 Tech Lead。从任务与数据到训练和真实验收，也做能可靠编辑存量文稿的 PPTD 文档 Agent。</p>
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>3D AGENT · AUTOMATED POST-TRAINING</p>
+          <h1 id="hero-title">3D Agent<br>Post-Training<span class="hl">.</span></h1>
+          <p class="hero-role">Blender · Three.js · 2D Animation · CAD</p>
+          <p class="hero-sub">面向代码驱动的 3D 场景、动画与参数化建模，构建“数据—训练—验证—归因—再迭代”的自动化后训练闭环。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#cases">看代表项目<span aria-hidden="true">↓</span></a>
-            <a class="btn btn-secondary" href="#proof">PPTD 效果对比</a>
-            <a class="btn btn-secondary" href="https://github.com/ZhuojuLi" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-primary" href="#case-01">查看项目拆解<span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">研究笔记 ↗</a>
           </div>
-          <a class="hero-proof" href="#evidence">
-            <strong>+40%</strong>
-            <span><b>9B 同数据对照</b>全参训练的验证损失降幅高于 LoRA</span>
-            <i aria-hidden="true">↗</i>
-          </a>
+          <div class="hero-stats" aria-label="项目实验与公开资料摘要">
+            <a href="#evidence" data-evidence-link="context"><strong>+52.6%</strong><span>9B LoRA · 256K vs 384K<br>同监督预算训练吞吐</span></a>
+            <a href="#evidence" data-evidence-link="full"><strong>+40%</strong><span>9B 全参 vs LoRA<br>验证损失降幅相对提升</span></a>
+            <a href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener"><strong>42 / 34</strong><span>公开仓库<br>论文精读 / 实验报告</span></a>
+          </div>
         </div>
 
         <div class="viewport-card reveal is-visible" aria-label="交互式 3D CAD 视口预览">
@@ -70,68 +68,73 @@
           </div>
           <div class="vp-foot">
             <div class="vp-metric">
-              <span class="vp-metric-key" id="vp-metric-key">SCALING ROUTE</span>
-              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">27B → 120B+</span> · TARGET QWEN-MAX</span>
+              <span class="vp-metric-key" id="vp-metric-key">TRAINING ROUTE</span>
+              <span class="vp-metric-val" id="vp-metric-val"><span class="num-accent">256K + HCPF-Lite</span> · FULL SFT</span>
             </div>
-            <div class="vp-note" id="vp-note">3D / 2D / CAD 视觉代码 Agent 长程轨迹蒸馏与确定性几何验收</div>
+            <div class="vp-note" id="vp-note">Blender / Three.js / 2D / CAD · 长程轨迹与确定性验证</div>
           </div>
         </div>
       </div>
 
       <div class="shell hero-footnote" aria-hidden="true">
-        <span>01 / PORTFOLIO · 4PARADIGM · PITT M.S. (2023–2025) · XMU B.S.</span>
-        <span>SCROLL TO INSPECT ↓</span>
+        <span>AUTOMATED POST-TRAINING · VERIFICATION · BOUNDED RSI</span>
+        <span>SELECTED WORK · 2026 ↓</span>
       </div>
     </section>
 
-    <!-- Band 2: Full-Bleed Dark Steel Story Band -->
+    <!-- Band 2: Automated Post-Training and Bounded RSI -->
     <section class="story-band" id="thesis" aria-labelledby="thesis-title">
       <div class="story-marquee" aria-hidden="true">
-        <div>TRAJECTORY MINING / DIFFICULTY STRATIFICATION / DETERMINISTIC VERIFICATION / FULL-PARAMETER SFT / BEHAVIORAL EVAL / TRAJECTORY MINING / DIFFICULTY STRATIFICATION / DETERMINISTIC VERIFICATION / FULL-PARAMETER SFT / BEHAVIORAL EVAL /</div>
+        <div>DATA GATES / CHECKPOINT SELECTION / PAIRED EVALUATION / FAILURE ATTRIBUTION / NEGATIVE MEMORY / DATA GATES / CHECKPOINT SELECTION / PAIRED EVALUATION / FAILURE ATTRIBUTION / NEGATIVE MEMORY /</div>
       </div>
       <div class="shell story-shell">
         <div class="story-copy reveal">
-          <p class="kicker">TRAINING THESIS</p>
-          <h2 id="thesis-title">先定义什么叫做对，<br>再决定训练什么。</h2>
-          <p class="story-lead">轨迹不是越长越好；按难度分层，才能看清模型在哪一步开始失手。用确定性验证筛出可靠轨迹，再用全参训练改变行为，最后回到执行现场检验增益。</p>
-          <a class="story-link" href="#cases">先看两个主线项目<span aria-hidden="true">↓</span></a>
+          <p class="kicker">AUTOMATED POST-TRAINING · BOUNDED RSI</p>
+          <h2 id="thesis-title">让每一次失败，<br>都找到该修的那一层。</h2>
+          <p class="story-lead">把数据质检、训练选点、执行评测与失败归因串成可审计闭环。这里的 RSI（递归自改进）有明确边界：先分清模型、执行脚手架（Harness）和评测器问题，再让确认的模型短板进入下一轮提案；单轮编排与定向造数仍在联调，送训和晋级保留人工审批。</p>
+          <ul class="story-metrics" aria-label="自动化模块实测结果">
+            <li><strong>27,882</strong><span>条真实语料<br>自动质检管线</span></li>
+            <li><strong>26</strong><span>个真实 27B 完整档<br>自动选点</span></li>
+            <li><strong>69 / 69</strong><span>视觉盲审调用<br>零报错</span></li>
+          </ul>
+          <a class="story-link" href="#cases">查看项目与实验证据<span aria-hidden="true">↓</span></a>
         </div>
 
-        <div class="pipeline-panel reveal" aria-label="从任务挖掘到规模扩容的五步闭环">
+        <div class="pipeline-panel reveal" aria-label="数据门禁、训练选点、执行评测、失败归因与下一轮提案组成的五步闭环">
           <div class="pipeline-head">
-            <span class="pipeline-tag"><i aria-hidden="true"></i>POST-TRAINING LOOP</span>
-            <strong class="pipeline-readout" id="pipeline-readout">STEP 01 / 05 · TASK MINING</strong>
+            <span class="pipeline-tag"><i aria-hidden="true"></i>RED ↔ BLUE · AUDITABLE LOOP</span>
+            <strong class="pipeline-readout" id="pipeline-readout">STEP 01 / 05 · DATA GATES</strong>
           </div>
 
-          <ol class="pipeline-steps" role="tablist" aria-label="训练闭环步骤">
+          <ol class="pipeline-steps" role="tablist" aria-label="自动化后训练闭环步骤">
             <li>
-              <button type="button" class="pipeline-step" role="tab" aria-selected="true" data-step="0" data-code="STEP 01 / 05 · TASK MINING">
+              <button type="button" class="pipeline-step" role="tab" aria-selected="true" data-step="0" data-code="STEP 01 / 05 · DATA GATES">
                 <span class="step-num">01</span>
-                <span class="step-body"><strong>挖掘任务</strong><small>从真实 3D / 2D / CAD 视觉代码任务中搜索长程样本</small></span>
+                <span class="step-body"><strong>数据门禁</strong><small>防泄露、反作弊与并发语义抽审，先保证训练输入可信</small></span>
               </button>
             </li>
             <li>
-              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="1" data-code="STEP 02 / 05 · DIFFICULTY TIERS">
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="1" data-code="STEP 02 / 05 · TRAIN &amp; SELECT">
                 <span class="step-num">02</span>
-                <span class="step-body"><strong>划分梯度</strong><small>按任务难度组织样本与 DeepSeek 高难蒸馏轨迹</small></span>
+                <span class="step-body"><strong>训练与选点</strong><small>多卡全参训练后，0-GPU 解析 TensorBoard，精选 1–2 个候选</small></span>
               </button>
             </li>
             <li>
-              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="2" data-code="STEP 03 / 05 · OCCT & RENDER GATE">
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="2" data-code="STEP 03 / 05 · EXECUTE &amp; COMPARE">
                 <span class="step-num">03</span>
-                <span class="step-body"><strong>验证产物</strong><small>运行代码并核验无头渲染与 OCCT 几何约束</small></span>
+                <span class="step-body"><strong>执行与盲审</strong><small>同题配对、多视角渲染与双基线对比，保留真实失败</small></span>
               </button>
             </li>
             <li>
-              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="3" data-code="STEP 04 / 05 · FULL-PARAM SFT">
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="3" data-code="STEP 04 / 05 · RED / ATTRIBUTE">
                 <span class="step-num">04</span>
-                <span class="step-body"><strong>训练行为</strong><small>用多卡全参消融检验配方与通用锚点防遗忘策略</small></span>
+                <span class="step-body"><strong>红方归因</strong><small>区分模型、Harness 与评测器问题，并持久化负向结论</small></span>
               </button>
             </li>
             <li>
-              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="4" data-code="STEP 05 / 05 · 27B → 120B+ GATE">
+              <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-step="4" data-code="STEP 05 / 05 · BLUE / PROPOSE">
                 <span class="step-num">05</span>
-                <span class="step-body"><strong>决定扩容</strong><small>以确定性几何验收与行为盲测门禁决定 120B+ 规模投入</small></span>
+                <span class="step-body"><strong>蓝方提案</strong><small>只为确认的模型短板定向造数、调整配方，经审批再送训</small></span>
               </button>
             </li>
           </ol>
@@ -153,41 +156,54 @@
         </div>
 
         <div class="editorial-cases">
-          <!-- Case 01: Featured Full-Bleed Selection Orange Poster -->
-          <details class="poster-card poster-featured reveal" id="case-01" open>
+          <!-- Case 01: Featured 3D Agent Research -->
+          <details class="poster-card poster-featured reveal" id="case-01">
             <summary>
               <div class="poster-meta">
                 <span class="poster-num">01</span>
-                <span class="poster-domain">3D AGENT POST-TRAINING · IN PROGRESS</span>
+                <span class="poster-domain">3D AGENT · AUTOMATION &amp; RSI</span>
               </div>
-              <h3>把视觉代码能力<br>训进权重</h3>
-              <p class="poster-summary">正推进 27B 端 DeepSeek 轨迹蒸馏配方以挑战 Qwen-Max：用几何与执行结果验收长程代码，配方过关后等比例扩至 120B+。</p>
+              <h3>3D / 视觉代码 Agent<br>后训练与验证</h3>
+              <p class="poster-summary">覆盖 Blender、Three.js、2D 交互动画与 CadQuery 工业装配，将数据门禁、长程轨迹、全参训练、执行验证和失败归因串成可审计的自动化闭环。</p>
               <ul class="poster-highlights" aria-label="核心进展">
-                <li>27B → 120B+（推进中）</li>
-                <li>256K Native + HCPF-Lite</li>
-                <li>191 份公开研究笔记</li>
+                <li>自动化数据—训练—评测链路</li>
+                <li>9B 受控实验 + 27B 沙盒复测</li>
+                <li>42 篇论文精读 · 34 份实验报告</li>
               </ul>
               <span class="poster-toggle"><span class="toggle-open">展开拆解</span><span class="toggle-close">收起拆解</span><i aria-hidden="true"></i></span>
             </summary>
             <div class="poster-detail">
               <div class="detail-row">
                 <span class="detail-label">问题判断</span>
-                <p>模型可能更擅长写 3D，却突然不会调用工具了。通用 NLL 没变，不代表行为没有退化；训练是否成功要同时检查产物是否满足视觉与几何约束，以及模型是否保留通用能力。</p>
+                <p>最终截图和验证损失（NLL）都不足以代表长程 3D 能力。模型可能写出多文件工程，却在工具循环、几何错误或验通后持续微调上失败；因此把技术通过、视觉质量与通用行为分开验收。</p>
               </div>
               <div class="detail-row">
-                <span class="detail-label">当前进展与架构</span>
-                <p>个人全链路搭建 3D 领域造数管线、确定性评测与多卡训练。9B 受控实验中，256K Native + HCPF-Lite 在匹配监督 token 下吞吐提升 52.6%；10% 通用锚点以 0 增量 pack 将 agent_swe_tool 从 0/8 恢复至 8/8。上述结果用于筛选 27B 路线，不外推为端到端视觉胜率；当前正推进 27B 配方验证，达标后再放大参与 120B+ 后训练。</p>
+                <span class="detail-label">受控实验</span>
+                <p>完成 4 组训练（95/95 有效步）与 5 组三轴评测。9B 同监督预算对照支持 256K Native + HCPF-Lite 路线：LoRA 两臂对比中吞吐提升 52.6%；全参相对 LoRA 的验证 NLL 降幅高 40%。10% 通用锚点以 0 增量 pack 将 agent_swe_tool 从 0/8 恢复至 8/8。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">27B 真实沙盒复测</span>
+                <p>27B 已恢复视觉自检，达到 L2=2/4、L3+=1/4，但 4/4 仍因持续思考与微调超时。当前优先解决教师轨迹良率、思考链长度与验通后收尾；9B 结果只用于路线筛选，不外推为 27B 端到端视觉胜率。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">自动化实测</span>
+                <p>已实测覆盖 27,882 条真实语料的自动质检管线、两次 27B 训练共 26 个完整档自动选点，以及 69/69 视觉盲审调用零报错。红方区分模型、Harness 与评测器问题，蓝方针对确认短板生成下一轮提案；单轮总编排和定向造数仍在补齐，送训与晋级保留人工审批。</p>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">RSI 研究与迁移边界</span>
+                <p>以 RSIGym 对照 Data / Harness / Joint 三类改进轨道，用红蓝 RSI、801-30B 与 SFT 后思考链控长研究完善失败归因、负向记忆、反作弊和及时收尾。论文方法只做受控迁移，不把文献收益写成项目收益。</p>
               </div>
               <ul class="tech-chips">
-                <li>DeepSeek 轨迹蒸馏</li>
+                <li>Blender / Three.js</li>
+                <li>CadQuery / OCCT</li>
                 <li>256K Native + HCPF-Lite</li>
                 <li>Full-Parameter SFT</li>
                 <li>10% General Anchors</li>
-                <li>OCCT + WebGL Eval</li>
               </ul>
               <div class="poster-actions">
-                <a class="poster-link" href="#evidence">查看受控对照 ↑</a>
-                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">训练与消融笔记 ↗</a>
+                <a class="poster-link" href="#evidence">查看受控实验 ↓</a>
+                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/3d-animation-research-notes/blob/main/research/rsigym-and-post-sft-cot-length-control-20261203/README.md" target="_blank" rel="noopener">RSI 研究专题 ↗</a>
+                <a class="poster-link poster-link-ghost" href="https://github.com/ZhuojuLi/3d-animation-research-notes" target="_blank" rel="noopener">研究笔记与实验报告 ↗</a>
               </div>
             </div>
           </details>
@@ -502,7 +518,7 @@
 
             <div class="evidence-panel" id="evidence-full" role="tabpanel" data-evidence-panel="full" hidden>
               <div class="evidence-panel-head"><span>EXP 02 / SAME 256K DATA</span><span>FULL-PARAMETER MATTERS</span></div>
-              <div class="evidence-main-metric"><strong>+40%</strong><span>验证集 NLL 降幅 · 全参对 LoRA</span></div>
+              <div class="evidence-main-metric"><strong>+40%</strong><span>全参的验证集 NLL 降幅相对 LoRA 提升</span></div>
               <div class="evidence-bars" aria-label="LoRA 与全参训练的 NLL 降幅对比">
                 <div class="evidence-bar">
                   <div><span>LORA 256K · ΔNLL</span><strong>0.1396</strong></div>
@@ -568,7 +584,7 @@
               </div>
               <span class="current-badge">CURRENT</span>
             </div>
-            <p class="timeline-summary">负责 3D / 视觉代码方向 Agent 后训练全链路：个人独立完成任务搜索、难度分层、数据清洗与轨迹蒸馏、确定性评测搭建以及多卡训练消融。职责不仅是交付权重，更是在向 120B+ 扩大算力投入前，先在 27B 与小规模对照里证明哪套数据配方值得放大。</p>
+            <p class="timeline-summary">负责 3D / 视觉代码方向 Agent 后训练全链路，覆盖任务搜索、数据清洗与轨迹蒸馏、多卡训练消融，以及数据门禁、自动选点、双基线盲审和失败归因等自动化模块。近期通过 9B 受控实验筛选训练路线，并用 27B 真实沙盒复测定位视觉自检、超长思考与收尾问题。</p>
             <ul class="role-grid">
               <li><strong>定义任务</strong><span>把 3D / 2D / CAD 视觉与几何需求拆成可执行、可验收的长程任务</span></li>
               <li><strong>主导造数</strong><span>贯通任务搜索、难度梯度划分、DeepSeek 轨迹蒸馏与清洗合成</span></li>
@@ -615,11 +631,11 @@
           <article class="capability-card reveal">
             <span class="cap-num">01</span>
             <h3>数据配方与后训练</h3>
-            <p>从任务难度而非样本数量出发，决定蒸馏什么、保留什么、如何等比例放大。</p>
+            <p>从任务难度与失败归因出发，决定蒸馏什么、保留什么，以及下一轮应该修哪里。</p>
             <ul>
-              <li>高难长程轨迹挖掘、分层与合成</li>
-              <li>256K Native 全参 SFT · 384K YaRN 推理</li>
-              <li>通用锚点与行为防遗忘消融</li>
+              <li>长程轨迹挖掘、分层与定向合成</li>
+              <li>自动化数据质检与三道训练门禁</li>
+              <li>256K Native 全参 SFT · 通用锚点防遗忘</li>
             </ul>
           </article>
 
@@ -636,12 +652,12 @@
 
           <article class="capability-card reveal">
             <span class="cap-num">03</span>
-            <h3>多模态验证与评测</h3>
-            <p>为几何、渲染与工具行为分别选择确定性判据，不让一个总分掩盖关键退化。</p>
+            <h3>自动化评测与失败归因</h3>
+            <p>让执行、渲染和工具行为提供可审计信号，再把失败分到模型、Harness 或评测器，而不是全部归因于权重。</p>
             <ul>
               <li>OCCT 几何与运动学验收</li>
-              <li>无头渲染审计与越界门禁</li>
-              <li>长上下文盲测与端侧检测评测</li>
+              <li>多视角渲染与双基线盲审</li>
+              <li>红方归因与负向记忆</li>
             </ul>
           </article>
 
@@ -724,6 +740,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261201" defer></script>
+  <script src="./app.js?v=20261204-2" defer></script>
 </body>
 </html>
